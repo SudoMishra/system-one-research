@@ -1,0 +1,119 @@
+<section id="overview" data-nav="Research landscape">
+  <div class="section-label">A map of the field</div>
+  <h2>One interface, several research problems</h2>
+  <p class="lead">The collection does not point to a single winning architecture. It describes a set of separable problems: representing a decision, following the current rule, producing useful probabilities, composing judgments, and spending computation where it helps.</p>
+  <figure class="figure" aria-labelledby="landscape-caption">
+    <div class="figure-top"><span class="figure-title">How the research questions connect</span><span class="figure-tag">Analytical map</span></div>
+    <div class="landscape-grid">
+      <div><span class="node-kicker">Representation</span><strong>What information can interact?</strong><p>Readouts, attention masks, option memory, and shared context define the available computation.</p><a href="#architecture">Architecture and reuse</a></div>
+      <div><span class="node-kicker">Behavior</span><strong>Does the decision follow the rule?</strong><p>Rendering, labels, state updates, and action selection expose different failure mechanisms.</p><a href="#reliability">Reliability and probability</a></div>
+      <div><span class="node-kicker">Execution</span><strong>What happens after the judgment?</strong><p>Policies, programs, agent trajectories, and fallback paths determine the useful outcome.</p><a href="#composition">Composition and dependencies</a></div>
+    </div>
+    <figcaption id="landscape-caption">A synthesis of the reviewed collection. These are interacting questions, not stages that every implementation must execute. Extra computation can change all three.</figcaption>
+  </figure>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Research landscape and unresolved questions"><table><thead><tr><th>Research line</th><th>What the papers contribute</th><th>What remains unresolved</th></tr></thead><tbody>
+    <tr><th scope="row"><a href="#baselines">Readout and training</a></th><td>Inner Jev and Small Heads establish strong, comparatively simple decision baselines.</td><td>Which gains come from the backbone, training data, rendering, or head?</td></tr>
+    <tr><th scope="row"><a href="#architecture">Structure and reuse</a></th><td>Jeva, NDM, and candidate-independent attention make symmetry, isolation, or reusable representations explicit.</td><td>Which semantic interactions survive these restrictions under unfamiliar rules?</td></tr>
+    <tr><th scope="row"><a href="#capabilities">Capabilities and agents</a></th><td>Arena studies and cognitive diagnostics separate recorded choices, state updates, and complete trajectories.</td><td>How do local errors change the states an agent later encounters?</td></tr>
+    <tr><th scope="row"><a href="#reliability">Reliability and risk</a></th><td>Rendering interventions and calibration studies expose failures hidden by aggregate accuracy.</td><td>Can uncertainty support useful coverage under a realistic loss policy and changing data?</td></tr>
+    <tr><th scope="row"><a href="#composition">Composed judgments</a></th><td>Coherence studies and program-based execution test decisions as parts of a larger procedure.</td><td>When does decomposition help, and how do correlated errors propagate?</td></tr>
+    <tr><th scope="row"><a href="#compute">Adaptive computation</a></th><td>Recurrence, early exit, text reasoning, and trace readers offer different ways to spend a budget.</td><td>Which benefit remains against matched compute, static caps, and complete service costs?</td></tr>
+    <tr><th scope="row"><a href="#agenda">Mechanisms and adaptation</a></th><td>Evidence-use probes, interpretability leads, and historical adaptation work suggest controlled experiments.</td><td>Can an explanation predict held-out failures and a repair transfer to fresh cases?</td></tr>
+  </tbody></table></div>
+  <p class="source-line">Read this map alongside the <a href="../synthesis/research-landscape.md">collection's research taxonomy</a>. Each chapter below supplies the paper evidence and its interpretation limits; the <a href="#papers">paper insights</a> retain study-specific methods and caveats.</p>
+  <div class="analysis-prose">{{REPORT_INTRO}}{{REPORT_INTERFACE}}</div>
+</section>
+
+<section id="baselines" data-nav="Readouts and training">
+  <div class="section-label">Insight from controlled comparisons</div><h2>Establish what the backbone already knows</h2>
+  <div class="insight-verdict"><strong>Interpretation</strong>A new decision head needs a matched simple baseline. Its value may lie in structural behavior or supported interfaces even when average classification accuracy barely changes.</div>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Baseline comparisons and their meaning"><table><thead><tr><th>Evidence</th><th>What it supports</th><th>What it leaves open</th></tr></thead><tbody>
+    <tr><th scope="row"><a href="../papers/releasing-the-inner-jev/notes.md">Inner Jev</a></th><td>Answer logits and adaptation provide a strong starting point for open decision models.</td><td>A composite Capability score is not ordinary accuracy; validation-set results leave independent generalization open.</td></tr>
+    <tr><th scope="row"><a href="../papers/small-heads-strong-decisions/notes.md">Small Heads</a></th><td>At matched training on Qwen3-0.6B, the cosine head reaches 82.0% versus 81.9% for the joint schema head.</td><td>One training seed and an in-domain average do not establish equivalence across tasks or training recipes.</td></tr>
+    <tr><th scope="row">Experimental implication</th><td>Cross the readout, rendering, and training condition before attributing a gain to architecture.</td><td>Variable candidate counts, missing answers, and cacheability still require their own evaluations.</td></tr>
+  </tbody></table></div>
+  <div class="analysis-prose">{{REPORT_BASELINES}}</div>
+</section>
+
+<section id="architecture" data-nav="Architecture and reuse">
+  <div class="section-label">Insight from apparently competing results</div><h2>Reuse and rule sensitivity must be measured together</h2>
+  <figure class="figure" aria-labelledby="reuse-caption"><div class="figure-top"><span class="figure-title">What a cache removes, and what it leaves to solve</span><span class="figure-tag">Conceptual dependency diagram</span></div>
+    <ol class="pipeline"><li><span class="node-kicker">Reusable input</span><strong>Option representations</strong>Encode stable candidates once.<span class="node-foot">Useful when options recur</span></li><li><span class="node-kicker">Changing input</span><strong>State and current rule</strong>A new request can change which option is correct.<span class="node-foot">Cannot assume fixed semantics</span></li><li><span class="node-kicker">Required interaction</span><strong>Apply the rule to the options</strong>Retain enough request–option interaction to resolve the current case.<span class="node-foot">Test counterfactual rule edits</span></li><li><span class="node-kicker">Joint evaluation</span><strong>Accuracy and total latency</strong>Charge priming and misses; evaluate unfamiliar rules.<span class="node-foot">Measure actual reuse</span></li></ol>
+    <figcaption id="reuse-caption">An analytical decomposition, not Jeva's exact layer graph. Jeva's warm-cache result and Certo's rule-transfer study use different models and protocols. Together they motivate a controlled reuse-versus-interaction experiment; they do not establish a measured universal tradeoff.</figcaption>
+  </figure>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Architecture findings in context"><table><thead><tr><th>Property</th><th>Relevant evidence</th><th>Discriminating next check</th></tr></thead><tbody>
+    <tr><th scope="row">Permutation robustness</th><td><a href="../papers/jeva/notes.md">Jeva</a> reports no decision flips to numerical precision in its tested permutations; <a href="../papers/permutation-robust-decision-modeling/notes.md">candidate-independent attention</a> reduces flip rates.</td><td>Separate the structural argument, numerical implementation, and semantic robustness.</td></tr>
+    <tr><th scope="row">Warm reuse</th><td>Jeva's 50-query MLDR experiment has full individual-option reuse and excludes priming from request timings.</td><td>Vary candidate churn, priming amortization, request length, and cache misses.</td></tr>
+    <tr><th scope="row">Rule sensitivity</th><td><a href="../papers/cacheable-rule-following/notes.md">The cacheable-rule study</a> reports rule-sensitivity loss after its tested conversion; the local audit covers abstract/introduction.</td><td>Hold backbone and data fixed; change interaction depth and test held-out human rule sources.</td></tr>
+  </tbody></table></div>
+  <div class="analysis-prose">{{REPORT_ARCHITECTURE}}</div>
+</section>
+
+<section id="capabilities" data-nav="Capabilities and agents">
+  <div class="section-label">Insight from diagnostic tasks and agent studies</div><h2>A correct local judgment is only one part of a successful trajectory</h2>
+  <figure class="figure" aria-labelledby="agent-insight-caption"><div class="figure-top"><span class="figure-title">Why the evidence needs separate tests</span><span class="figure-tag">Evidence and inference</span></div><div class="evidence-chain">
+    <div><span class="node-kicker">Observation</span><strong>The model answers factual probes</strong><p>Reading Right finds that 73.1% of JEV errors follow correct answers to all measured probes, across 19,663 paired frozen states.</p></div>
+    <div><span class="node-kicker">Supported interpretation</span><strong>Probe success does not ensure action success</strong><p>The measured reading questions are insufficient to explain these errors. Probes are separate calls and can omit decisive information.</p></div>
+    <div><span class="node-kicker">Unresolved mechanism</span><strong>Does the actor use the decisive facts?</strong><p>Intervene on evidence or representations and test fresh counterfactual states before claiming a causal explanation.</p></div>
+  </div><figcaption id="agent-insight-caption">The causal experiment is a proposed next step. The source study measures a behavioral dissociation, not a uniquely identified internal circuit. <a href="../papers/reading-right-acting-wrong/notes.md">Study details and limitations</a>.</figcaption></figure>
+  <div class="analysis-prose">{{REPORT_CAPABILITY}}{{REPORT_AGENTS}}</div>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Different roles for decision models in agents"><table><thead><tr><th>Role</th><th>Available information</th><th>Relevant study</th><th>Evaluation boundary</th></tr></thead><tbody>
+    <tr><th scope="row">Actor</th><td>The current state and allowed actions.</td><td><a href="../papers/system1-arena/notes.md">System1-Arena</a></td><td>Evaluate complete trajectories alongside recorded-step choices.</td></tr>
+    <tr><th scope="row">Hindsight teacher</th><td>A completed trajectory and consequences.</td><td><a href="../papers/actor-judge-teacher/notes.md">Actor, Judge, or Teacher?</a></td><td>Teacher strength does not establish online actor strength.</td></tr>
+    <tr><th scope="row">Constrained selector</th><td>Compiled tools and candidate argument values.</td><td><a href="../papers/system-1-agents/notes.md">System 1 agents</a></td><td>A valid choice can still omit or misbind the right value.</td></tr>
+    <tr><th scope="row">Policy-learning component</th><td>Rewards, memory, and a training pipeline.</td><td><a href="../papers/rlid/notes.md">RLiD</a></td><td>Charge decision training, memory, and distillation to the complete route.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="reliability" data-nav="Reliability and risk">
+  <div class="section-label">Insight from interventions and risk policies</div><h2>Evaluate the whole request-to-policy path</h2>
+  <div class="insight-verdict"><strong>Interpretation</strong>Serialization can alter the task the model actually sees. Probability normalization then says little about whether the selected action is correct or useful at an acceptable risk.</div>
+  <div class="analysis-prose">{{REPORT_RENDERING}}{{REPORT_PROBABILITY}}</div>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Reliability measurements and controls"><table><thead><tr><th>Question</th><th>Useful measurement</th><th>Necessary control</th></tr></thead><tbody>
+    <tr><th scope="row">Does the model follow the supplied definitions?</th><td>Accuracy under label/definition conflicts and counterfactual rule edits.</td><td>Inspect the rendered input; cross neutral and familiar labels with fixed weights.</td></tr>
+    <tr><th scope="row">Does bundling change a decision?</th><td>Paired decision flips and probability changes.</td><td>Counterbalance order and token length; evaluate questions alone and together.</td></tr>
+    <tr><th scope="row">Are probabilities informative?</th><td>Proper scores, calibration, and error ranking.</td><td>Retain finite-sample uncertainty and use held-out data.</td></tr>
+    <tr><th scope="row">Can the policy act usefully?</th><td>Realized loss, coverage, fallback rate, and total cost.</td><td>Freeze selection rules before evaluation; revisit assumptions under distribution shift.</td></tr>
+  </tbody></table></div>
+  <p class="source-line">These are synthesis-level evaluation controls grounded in the <a href="../papers/labels-override-definitions/notes.md">label intervention</a>, <a href="../papers/confidence-perturbation-audit/notes.md">perturbation audit</a>, <a href="../papers/typedbench/notes.md">TypedBench</a>, and <a href="../papers/calibration-risk-budgeting/notes.md">risk-budgeting study</a>.</p>
+</section>
+
+<section id="composition" data-nav="Composition">
+  <div class="section-label">Insight from probabilistic disagreement</div><h2>A procedure is an additional object of evaluation</h2>
+  <figure class="figure" aria-labelledby="composition-insight-caption"><div class="figure-top"><span class="figure-title">Direct prediction and hierarchical reconstruction</span><span class="figure-tag">Conceptual comparison</span></div><div class="compute-map"><div class="compute-input"><strong>One fine-label classification task</strong><span>The same final outcome space</span></div><div class="compute-branches" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><strong>Direct route</strong><span>Ask for probabilities over all fine labels.</span></div><div><strong>Hierarchical route</strong><span>Ask for a coarse class, then conditional fine-label probabilities; reconstruct a final distribution.</span></div></div><div class="compute-output"><strong>Compare final distributions and decisions</strong><span>Accuracy · calibration · coherence · complete execution cost</span></div></div><figcaption id="composition-insight-caption">Separate calls need not define one coherent joint distribution. In the reviewed coherence study, hierarchical reconstruction changes CLINC150 accuracy by −22.9 pp for Jev and +21.3 pp for Laya. The observed direction depends on model and task. <a href="../papers/probabilistic-coherence/notes.md">Evidence and paired intervals</a>.</figcaption></figure>
+  <div class="analysis-prose">{{REPORT_COMPOSITION}}</div>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Controls for composed decisions"><table><thead><tr><th>Comparison</th><th>What it isolates</th><th>Common ambiguity</th></tr></thead><tbody>
+    <tr><th scope="row">Direct vs repeated direct</th><td>The value of another judgment without a new program.</td><td>A program gains more inference budget.</td></tr>
+    <tr><th scope="row">Repeated direct vs fixed program</th><td>The value of the chosen decomposition.</td><td>Procedure search or selection uses evaluation examples.</td></tr>
+    <tr><th scope="row">Fixed vs adaptive program</th><td>The value of routing extra computation by case.</td><td>Router tuning and evaluation share tasks.</td></tr>
+    <tr><th scope="row">All routes at one budget</th><td>Useful final loss for actual resources consumed.</td><td>Teacher construction, correlated errors, or fallback costs are omitted.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="compute" data-nav="Computation and cost">
+  <div class="section-label">Insight from matched and unmatched budgets</div><h2>Ask what the extra computation buys</h2>
+  <div class="analysis-prose">{{REPORT_COMPUTE}}{{REPORT_SPEED}}</div>
+  <figure class="figure" aria-labelledby="cost-insight-caption"><div class="figure-top"><span class="figure-title">The cost boundary for an efficiency claim</span><span class="figure-tag">Accounting diagram</span></div><ol class="pipeline"><li><span class="node-kicker">Preparation</span><strong>Encode and prime</strong>Tokenization, prefill, candidate encoding, cache construction.</li><li><span class="node-kicker">Decision path</span><strong>Read, loop, or deliberate</strong>Decision passes, recurrent layers, text reasoning, and trace readers.</li><li><span class="node-kicker">Procedure</span><strong>Combine and recover</strong>Program execution, repeated calls, invalidation, and fallback.</li><li><span class="node-kicker">Report</span><strong>Useful outcome per cost</strong>Final loss and coverage; cold/warm latency and throughput.</li></ol><figcaption id="cost-insight-caption">A proposed accounting boundary, not a measured additive latency model. Some operations overlap. Executed layers, estimated replay cost, GPU-hours, throughput, and online request latency must retain their different units.</figcaption></figure>
+  <div class="insight-verdict"><strong>Interpretation</strong>Within-checkpoint loop comparisons help isolate inference depth. Separately trained checkpoints, offline replay, and cache-warm serving answer different questions. Compare each result with the alternative policy it actually measures.</div>
+</section>
+
+<section id="agenda" data-nav="Research agenda">
+  <div class="section-label">From evidence to a discriminating experiment</div><h2>Research questions with falsifiable controls</h2>
+  <div class="analysis-prose">{{REPORT_AGENDA}}{{REPORT_CONCLUSION}}</div>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Research agenda and falsification conditions"><table><thead><tr><th>Candidate contribution</th><th>Minimum comparison</th><th>What would weaken the hypothesis?</th></tr></thead><tbody>
+    <tr><th scope="row">Explain unfamiliar-rule adaptation</th><td>Matched before/after checkpoints; cross rendering, readout, rule novelty, and label semantics.</td><td>The apparent specialization effect disappears under serialization or readout controls.</td></tr>
+    <tr><th scope="row">Preserve interaction while reusing work</th><td>Vary interaction depth and actual cache hit rate on held-out human rules.</td><td>Latency gains disappear when misses are charged, or new-rule errors erase their value.</td></tr>
+    <tr><th scope="row">Explain evidence-use failures</th><td>Causal interventions that predict and repair unseen counterfactual cases.</td><td>Probe agreement or activation patches fail to transfer beyond selected examples.</td></tr>
+    <tr><th scope="row">Allocate extra judgments</th><td>Direct, repeated, fixed-program, and adaptive routes under one budget.</td><td>The adaptive router cannot beat fixed alternatives on untouched task groups.</td></tr>
+  </tbody></table></div>
+  <p class="source-line">These are analyst proposals, not certified novelty claims. See the <a href="../synthesis/open-research-gaps.md">research-gap working map</a> for nearest-work overlap and further controls.</p>
+</section>
+
+<section id="papers" data-nav="Paper-by-paper insights">
+  <div class="section-label">Study-level detail</div><h2>What each paper contributes</h2>
+  <p class="lead">Read the contribution alongside the method, measured findings, and boundaries of the claim. These summaries come from the source-audited notes; surveys, historical foundations, and the exploratory blog retain their original labels.</p>
+  <p>All 35 entries are visible below. Search by title, author, theme, or contribution, or use the theme filter to narrow the collection. Results are author-reported; none have been independently reproduced here.</p>
+  <div class="library-controls js-only"><div class="field"><label for="paper-search">Search paper insights</label><input id="paper-search" type="search" placeholder="Paper, author, contribution…" autocomplete="off"></div><div class="field"><label for="paper-theme">Research theme</label><select id="paper-theme"><option value="all">All themes</option>{{THEME_OPTIONS}}</select></div><span id="paper-count" role="status" aria-live="polite">35 notes</span></div>
+  <p class="empty-state" id="paper-empty" hidden>No matching insights. Try another term or select all themes.</p>
+  {{PAPER_INSIGHTS}}
+</section>

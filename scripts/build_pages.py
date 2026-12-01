@@ -72,6 +72,7 @@ def validate():
         def handle_starttag(self, tag, attrs):
             attrs = dict(attrs)
             if attrs.get('id'):
+                assert attrs['id'] not in self.ids, f'Duplicate HTML anchor: {attrs["id"]}'
                 self.ids.add(attrs['id'])
             if tag == 'a' and attrs.get('href'):
                 self.links.append(attrs['href'])

@@ -61,7 +61,7 @@ for error in errors:
 if errors:
     raise SystemExit(1)
 assert len(list((ROOT / 'papers').glob('*/notes.md'))) == len(entries)
-for filename in ['README.md', 'index.html', 'state-of-systemone-research-2026-12-01.html',
+for filename in ['README.md', 'index.html', 'insights.html', 'state-of-systemone-research-2026-12-01.html',
                  'state-of-systemone-research-2026-12-01.md',
                  'state-of-systemone-research-2026-12-01-sources.md']:
     assert (ROOT / 'blog' / filename).is_file(), f'Missing blog document: {filename}'

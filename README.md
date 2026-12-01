@@ -21,6 +21,7 @@ The initial collection contains **35 individual notes**, including the user's **
 - [Research proposal working area](research-proposals/README.md).
 - [Note template](templates/paper-note.md).
 - [Research blog](blog/README.md) — HTML edition, Markdown report, and source companion.
+- [Detailed research insights](blog/insights.html) — the full analysis, research landscape, diagrams, comparison tables, and searchable contributions from all 35 notes.
 
 ## Evidence policy
 
