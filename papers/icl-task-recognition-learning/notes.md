@@ -24,7 +24,7 @@ Task recognition (TR) versus task learning (TL) as distinct controlled phenomena
 
 ## Methodology
 
-Classification tasks using GPT-3, LLaMA and OPT, with controlled demonstration/label interventions.
+Sixteen classification datasets using GPT-3, LLaMA and OPT. GOLD uses correct natural labels; RANDOM randomizes demonstration labels to retain task cues; ABSTRACT removes task instructions and resamples a one-to-one abstract label mapping for each prompt. Main comparisons vary model size and 8/16/32 demonstrations (PDF §§2–4).
 
 ## Main findings and evaluation context
 
@@ -36,7 +36,7 @@ Author-reported results; no independent replication. Counts describing scope are
 
 ## Limitations
 
-**Author-stated or extraction boundary:** Full paper limitations and benchmark cells have not been extracted.
+**Author-stated or extraction boundary:** The PDF’s Limitations restrict results to classification and explicitly leave the mechanism of “task learning” unresolved; it could include mapping observed patterns to pretrained concepts. The interventions define operational tests, not proof of implicit gradient descent. Complete per-model numeric extraction remains open.
 
 **Independent assessment:** The original experiment is not a direct test of decision-specialized checkpoints. Its conclusions cannot establish a specialization trade-off by themselves.
 
@@ -46,7 +46,11 @@ Author-reported results; no independent replication. Counts describing scope are
 
 ## Critical assessment and next verification step
 
-The evidence supports the specific settings above. Only abstract/page-level claims checked; detailed tables pending. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+The evidence supports the specific settings above. The retained claims were rechecked against the named primary sections; this is not an exhaustive paper audit. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+
+## Verification audit
+
+Rechecked 2026-12-01: **expanded**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#icl-task-recognition-learning) for corrections and remaining verification limits.
 
 ## Related notes
 
@@ -57,8 +61,8 @@ The evidence supports the specific settings above. Only abstract/page-level clai
 ## Source verification status
 
 - **Checked:** 2026-12-01.
-- **Status:** `primary-page-checked`.
-- **Material inspected:** Primary webpage and displayed bibliographic metadata.
+- **Status:** `primary-sections-checked`.
+- **Material inspected:** Publisher metadata/abstract; PDF §§2–4; Limitations pp.8302–8303.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

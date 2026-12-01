@@ -6,6 +6,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 entries = json.loads((ROOT / 'sources/registry.json').read_text())
+audit = json.loads((ROOT / 'sources/note-audit-2026-12-01.json').read_text())
+assert len(audit) == len({a['slug'] for a in audit}) == len(entries), 'Incomplete or duplicate audit coverage'
+audits = {a['slug']: a for a in audit}
+assert set(audits) == {e['slug'] for e in entries}, 'Audit/registry coverage mismatch'
 errors = []
 required = ['Bibliographic metadata', 'Problem', 'Research contribution',
             'Novelty relative to prior work', 'Methodology',
@@ -22,6 +26,15 @@ for e in entries:
         errors.append(f'Missing note: {note}')
         continue
     content = note.read_text()
+    if f"**Authors:** {e['authors']}" not in content:
+        errors.append(f'{e["slug"]}: registry/note authors mismatch')
+    if e.get('conflict') and e['status'] != 'primary-source-conflict':
+        errors.append(f'{e["slug"]}: recorded source conflict hidden by status')
+    a = audits[e['slug']]
+    if e['note_audit']['outcome'] != a['result'] or e['sections_checked'] != a['sections']:
+        errors.append(f'{e["slug"]}: audit/registry mismatch')
+    if f"Rechecked {a['checked']}: **{a['result']}**" not in content:
+        errors.append(f'{e["slug"]}: note audit outcome missing')
     for heading in required:
         if '## ' + heading not in content:
             errors.append(f'{e["slug"]}: missing {heading}')
@@ -47,4 +60,4 @@ if errors:
     raise SystemExit(1)
 assert len(list((ROOT / 'papers').glob('*/notes.md'))) == len(entries)
 assert {p.name for p in (ROOT / 'blog').iterdir()} == {'README.md'}, 'Unexpected blog draft'
-print(f'OK: {len(entries)} notes, exact 18-item coverage, metadata/status alignment, bibliography and local links. No blog draft.')
+print(f'OK: {len(entries)} notes and audit records, exact 18-item coverage, metadata/status alignment, explicit conflict statuses, bibliography and local links. No blog draft.')

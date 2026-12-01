@@ -48,6 +48,10 @@ Author-reported results; no independent replication. Counts describing scope are
 
 The evidence supports the specific settings above. Selected listed sections/tables checked; not exhaustive. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
 
+## Verification audit
+
+Rechecked 2026-12-01: **confirmed**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#permutation-robust-decision-modeling) for corrections and remaining verification limits.
+
 ## Related notes
 
 - [Jeva: System One Models from First Principles](../jeva/notes.md)
@@ -58,7 +62,7 @@ The evidence supports the specific settings above. Selected listed sections/tabl
 
 - **Checked:** 2026-12-01.
 - **Status:** `primary-sections-checked`.
-- **Material inspected:** Abstract; §V-A; Table I.
+- **Material inspected:** §V-A/Table I; arXiv record comments.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

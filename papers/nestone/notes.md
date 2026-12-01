@@ -33,13 +33,13 @@ Author-reported results; no independent replication. Counts describing scope are
 | Metric / observation | Exact reported value | Evaluation context | Primary-source locator |
 |---|---|---|---|
 | 12-layer macro accuracy | 64.4% versus 61.5%; +2.9 pp CI [0.7, 5.3] | NestOne versus independent model; means over three seeds | [Table 3](https://arxiv.org/html/2611.16321v1) |
-| Early exit at δ=0.25 | 21.6 versus 24 mean layers; −1.56 macro pp; +0.08 weighted pp | State gate versus fixed exit 21; four largest benchmarks are 96% of decisions; seed 42 | [Table 4](https://arxiv.org/html/2611.16321v1) |
+| Early exit at δ=0.25 | 21.6 versus 24 mean layers; −1.56 macro pp across seven benchmarks; +0.08 pp on the four-largest-benchmark subset, weighted by decisions | State gate versus fixed exit 21; four largest benchmarks are 96% of decisions; seed 42 | [Table 4](https://arxiv.org/html/2611.16321v1) |
 
 ## Limitations
 
 **Author-stated or extraction boundary:** §5.2 reports macro degradation concentrated in three small benchmarks and threshold dependence on traffic mix.
 
-**Independent assessment:** A weighted accuracy claim can conceal task-level regressions. Executed layers are a cost proxy and do not alone establish production latency savings.
+**Independent assessment:** The +0.08 pp subset result is not the all-seven decision-weighted change. A subset-weighted accuracy claim can conceal task-level regressions. Executed layers are a cost proxy and do not alone establish production latency savings.
 
 ## Remaining gaps and research opportunities
 
@@ -48,6 +48,10 @@ Author-reported results; no independent replication. Counts describing scope are
 ## Critical assessment and next verification step
 
 The evidence supports the specific settings above. Selected listed sections/tables checked; not exhaustive. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+
+## Verification audit
+
+Rechecked 2026-12-01: **corrected**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#nestone) for corrections and remaining verification limits.
 
 ## Related notes
 
@@ -59,7 +63,7 @@ The evidence supports the specific settings above. Selected listed sections/tabl
 
 - **Checked:** 2026-12-01.
 - **Status:** `primary-sections-checked`.
-- **Material inspected:** §4; Tables 3–4; §5.2.
+- **Material inspected:** §5; Tables 3–4 and captions.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

@@ -24,7 +24,7 @@ Actor/judge role comparison and retrospective action scoring for policy optimiza
 
 ## Methodology
 
-Three decision models and three LLMs on ALFWorld; Jev teacher on ALFWorld and WebShop.
+Three decision models and three LLMs on ALFWorld; Jev teacher on ALFWorld and WebShop. §3.3 combines centered per-action teacher scores with GRPO outcome advantage (λ=0.5). The teacher observes completed trajectories during training and is not queried at test time.
 
 ## Main findings and evaluation context
 
@@ -32,12 +32,12 @@ Author-reported results; no independent replication. Counts describing scope are
 
 | Metric / observation | Exact reported value | Evaluation context | Primary-source locator |
 |---|---|---|---|
-| Qwen2.5-1.5B ALFWorld success | 72.8% → 82.9% | Jev-teacher policy versus reported GRPO baseline | [Abstract](https://arxiv.org/abs/2611.17167v1) |
-| WebShop success | 56.8% → 71.4% | Same policy comparison; not Jev's own acting score | [Abstract](https://arxiv.org/abs/2611.17167v1) |
+| Qwen2.5-1.5B ALFWorld success | 72.8% → 82.9% | Hindsight+Progress teacher versus GRPO outcome-only baseline imported from GiGPO; three inference/evaluation seeds, not three independent training runs | [§3.3 / Table 3](https://arxiv.org/html/2611.17167v1) |
+| WebShop success | 56.8% → 71.4% | Same Hindsight+Progress comparison; WebShop success, not its partial-reward Score column or Jev’s own acting success | [§3.3 / Table 3](https://arxiv.org/html/2611.17167v1) |
 
 ## Limitations
 
-**Author-stated or extraction boundary:** The abstract uses one teacher for policy training; full training-seed and baseline provenance audit is pending.
+**Author-stated or extraction boundary:** Policy training uses one teacher. The GRPO comparator is a published GiGPO result; Table 3 averages three evaluation seeds. This is not a claim of a fresh baseline rerun or uncertainty across independent training runs.
 
 **Independent assessment:** Whole-trajectory hindsight is additional information unavailable to an online actor. Teacher gains cannot be interpreted as equal-information actor superiority.
 
@@ -47,7 +47,11 @@ Author-reported results; no independent replication. Counts describing scope are
 
 ## Critical assessment and next verification step
 
-The evidence supports the specific settings above. Only abstract/page-level claims checked; detailed tables pending. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+The evidence supports the specific settings above. The retained claims were rechecked against the named primary sections; this is not an exhaustive paper audit. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+
+## Verification audit
+
+Rechecked 2026-12-01: **clarified**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#actor-judge-teacher) for corrections and remaining verification limits.
 
 ## Related notes
 
@@ -58,8 +62,8 @@ The evidence supports the specific settings above. Only abstract/page-level clai
 ## Source verification status
 
 - **Checked:** 2026-12-01.
-- **Status:** `primary-abstract-checked`.
-- **Material inspected:** Primary abstract and metadata.
+- **Status:** `primary-sections-checked`.
+- **Material inspected:** Abstract; §3.3/Table 3; Appendix A.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

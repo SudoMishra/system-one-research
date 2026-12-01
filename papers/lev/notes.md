@@ -33,14 +33,15 @@ Author-reported results; no independent replication. Counts describing scope are
 | Metric / observation | Exact reported value | Evaluation context | Primary-source locator |
 |---|---|---|---|
 | JevBench accuracy | 2.6B: 63.2% at depth 1 → 76.2% at depth 4 | Same model weights, additional loops | [Abstract](https://arxiv.org/abs/2610.20951v1) |
-| Adaptive compute | 15–24% saved; under 1 accuracy point lost | On-demand depth versus fixed-compute evaluation policy; exact table configurations pending | [Abstract](https://arxiv.org/abs/2610.20951v1) |
-| Matched-latency accuracy | +5.4–8.8 points | 1.4B/3B on locked test set versus dense models/cascades below 50 ms | [Abstract](https://arxiv.org/abs/2610.20951v1) |
+| Adaptive compute, development | 15–24% saved; 0.3–0.8 pp lost | Pooled held-out LevBench/Kev-Breadth development partitions versus deepest readout, Table 2; not a bound for every panel | [§7.2 / Table 2](https://arxiv.org/html/2610.20951v1) |
+| Adaptive compute, locked test | LEV-1.4B / 2.6B / 3B: 20% / 22% / 13% saved; 0.7 / 0.9 / 1.0 pp lost | Pooled held-out test partitions; individual-panel losses can exceed 1 pp. Development JevBench LEV-2.6B loses 2.2 pp | [Table 2; Appendix D Tables 10–11](https://arxiv.org/html/2610.20951v1) |
+| Matched-latency accuracy | +5.4–8.8 points | LEV-1.4B/3B on locked LevBench test at 39–46 ms: +5.4–7.5 pp versus best dense option, +7.0–8.8 pp versus reachable cascade; Appendix F | [§7.4; Appendix F](https://arxiv.org/html/2610.20951v1) |
 
 ## Limitations
 
 **Author-stated or extraction boundary:** A full limitations-section audit remains open.
 
-**Independent assessment:** Compute reduction and latency reduction are different quantities. Looped pretraining complicates comparisons with ordinary decoder checkpoints.
+**Independent assessment:** Compute reduction and latency reduction are different quantities. §7.4 and Appendix F report that the latency advantage does not persist against the best dense option at equal FLOPs; the 2.6B model is also not better than Kev-4B at roughly 150 ms. Looped pretraining complicates comparisons with ordinary decoder checkpoints.
 
 ## Remaining gaps and research opportunities
 
@@ -48,7 +49,11 @@ Author-reported results; no independent replication. Counts describing scope are
 
 ## Critical assessment and next verification step
 
-The evidence supports the specific settings above. Only abstract/page-level claims checked; detailed tables pending. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+The evidence supports the specific settings above. The retained claims were rechecked against the named primary sections; this is not an exhaustive paper audit. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+
+## Verification audit
+
+Rechecked 2026-12-01: **clarified**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#lev) for corrections and remaining verification limits.
 
 ## Related notes
 
@@ -59,8 +64,8 @@ The evidence supports the specific settings above. Only abstract/page-level clai
 ## Source verification status
 
 - **Checked:** 2026-12-01.
-- **Status:** `primary-abstract-checked`.
-- **Material inspected:** Primary abstract and metadata.
+- **Status:** `primary-sections-checked`.
+- **Material inspected:** Abstract; §7.2; §7.4; Appendices D/F.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

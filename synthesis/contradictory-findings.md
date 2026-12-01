@@ -10,7 +10,7 @@ These are questions for controlled comparison, not a vote between incompatible h
 | Composed decisions can improve accuracy while worsening calibration | Final argmax and probability quality optimize different properties | Joint accuracy/NLL/coherence/risk evaluation with dependency controls |
 | Strong actors need not be strong teachers, or vice versa | Hindsight changes the available information | Factor teacher identity, prefix versus full trajectory, and progress versus outcome questions |
 | Recurrence can improve a grader metric without improving exact match | Rewarded answer form changes the metric | Score exact match, semantic correctness, answer length and judge agreement separately |
-| NestOne preserves large-task weighted accuracy but loses macro accuracy | Aggregation gives small benchmarks different weight | Report both aggregates and all tasks, with stopping thresholds fixed before evaluation |
+| NestOne preserves decision-weighted accuracy on its four largest benchmarks but loses macro accuracy across seven | The first metric excludes three benchmarks; the macro metric includes them with equal task weight | Report the exact subset, both aggregates and all tasks, with stopping thresholds fixed before evaluation |
 
 Relevant evidence and numerical context: [Jeva](../papers/jeva/notes.md), [cacheable rules](../papers/cacheable-rule-following/notes.md), [Small Heads](../papers/small-heads-strong-decisions/notes.md), [audit](../papers/confidence-perturbation-audit/notes.md), [S1CogBench](../papers/s1cogbench/notes.md), [coherence](../papers/probabilistic-coherence/notes.md), [actor/judge/teacher](../papers/actor-judge-teacher/notes.md), [SanSi](../papers/sansi/notes.md), [NestOne](../papers/nestone/notes.md).
 

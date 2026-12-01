@@ -51,6 +51,10 @@ The conflicting abstract's BBH accuracy and speedup are quarantined in [sources/
 
 The narrative-study values are supported by HTML and extracted PDF pp. 1, 4–5. Resolve the version conflict before publication. The PDF screenshot attempt failed, so no visual validation is claimed. Repeated online executions do not constitute independent program-construction runs.
 
+## Verification audit
+
+Rechecked 2026-12-01: **confirmed-conflict**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#abacus) for corrections and remaining verification limits.
+
 ## Related notes
 
 - [Do System One Decisions Add Up? A Study of Probabilistic Coherence](../probabilistic-coherence/notes.md)
@@ -61,7 +65,7 @@ The narrative-study values are supported by HTML and extracted PDF pp. 1, 4–5.
 
 - **Checked:** 2026-12-01.
 - **Status:** `primary-source-conflict`.
-- **Material inspected:** Versioned abstract; HTML abstract, §4–5 and Appendix J; PDF text pp. 1, 4–5. Abstract versus full-text conflict remains open.
+- **Material inspected:** HTML abstract; §5.1; Appendix A.2/J; versioned abstract page.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

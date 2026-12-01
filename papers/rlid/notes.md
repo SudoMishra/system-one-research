@@ -32,8 +32,8 @@ Author-reported results; no independent replication. Counts describing scope are
 
 | Metric / observation | Exact reported value | Evaluation context | Primary-source locator |
 |---|---|---|---|
-| Timed ALFWorld pipeline | 99.3% in 12.70 H100 GPU-h versus 86.6% in 17.34 | Complete route versus token-level RL of same Qwen2.5-1.5B LLM and runner; one exclusive timed run | [Table 25](https://arxiv.org/html/2611.02455v1) |
-| Best memory setting | 100% unseen and seen success | 134 unseen and 140 seen ALFWorld games; compiled memory and strongest refined LDM/student configuration | [Abstract; Table 6](https://arxiv.org/html/2611.02455v1) |
+| Timed ALFWorld pipeline | 99.3% unseen success in 12.70 H100 GPU-h versus 86.6% in 17.34 | Complete route versus token-level RL of same Qwen2.5-1.5B LLM and runner; one exclusive timed run | [Table 25](https://arxiv.org/html/2611.02455v1) |
+| Best memory setting | 100% unseen and seen success | 134 unseen and 140 seen ALFWorld games; Qwen2.5-1.5B generative student with memory, distilled from a refined decision-plane policy (Table 6 / Appendix N) | [Abstract; Table 6](https://arxiv.org/html/2611.02455v1) |
 
 ## Limitations
 
@@ -49,6 +49,10 @@ Author-reported results; no independent replication. Counts describing scope are
 
 The evidence supports the specific settings above. Selected listed sections/tables checked; not exhaustive. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
 
+## Verification audit
+
+Rechecked 2026-12-01: **clarified**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#rlid) for corrections and remaining verification limits.
+
 ## Related notes
 
 - [Actor, Judge, or Teacher? Understanding Decision Models in Long-Horizon Agents](../actor-judge-teacher/notes.md)
@@ -59,7 +63,7 @@ The evidence supports the specific settings above. Selected listed sections/tabl
 
 - **Checked:** 2026-12-01.
 - **Status:** `primary-sections-checked`.
-- **Material inspected:** §6.2; Table 6; Appendix N Table 25.
+- **Material inspected:** §6.2; Tables 6,24–25.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

@@ -24,7 +24,7 @@ Conservative fallback with false-omission risk controlled in the useful-action s
 
 ## Methodology
 
-Six moderation/safety/reranking datasets; 47 model–dataset pairs across risk budgets.
+Six moderation/safety/reranking datasets; 47 model–dataset pairs × six risk budgets α={0.05,0.10,0.15,0.20,0.40,0.50}, or 282 settings per rule. Certification uses δ=0.10. Target FOR is FN/(TN+FN) within the selected negative-action subset, not the fraction of settings exceeding a budget.
 
 ## Main findings and evaluation context
 
@@ -49,6 +49,10 @@ Author-reported results; no independent replication. Counts describing scope are
 
 The evidence supports the specific settings above. Selected listed sections/tables checked; not exhaustive. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
 
+## Verification audit
+
+Rechecked 2026-12-01: **clarified**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#calibration-risk-budgeting) for corrections and remaining verification limits.
+
 ## Related notes
 
 - [Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control](../learn-then-test/notes.md)
@@ -59,7 +63,7 @@ The evidence supports the specific settings above. Selected listed sections/tabl
 
 - **Checked:** 2026-12-01.
 - **Status:** `primary-sections-checked`.
-- **Material inspected:** Abstract; §6.2; Table 3.
+- **Material inspected:** §4.1; §6.2/Table 3; Appendix B.4–B.5.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

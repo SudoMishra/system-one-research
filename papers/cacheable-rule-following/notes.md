@@ -33,8 +33,8 @@ Author-reported results; no independent replication. Counts describing scope are
 | Metric / observation | Exact reported value | Evaluation context | Primary-source locator |
 |---|---|---|---|
 | Synthetic recall@1 | 1.00 → 0.24 | Tested cacheable conversion; joint scorer remains 1.00 | [Abstract](https://arxiv.org/abs/2609.37832v1) |
-| Real short-tier accuracy | 0.861 joint versus 0.500 cacheable | After fixing a truncation confound | [Abstract](https://arxiv.org/abs/2609.37832v1) |
-| Real hard-tier accuracy | 0.655 versus 0.483 | Joint versus cacheable; n=29, directional result | [Abstract](https://arxiv.org/abs/2609.37832v1) |
+| Real short-tier accuracy | 0.861 joint versus 0.500 cacheable | After fixing a truncation confound; joint-minus-cacheable paired CI [+0.167, +0.556] | [Abstract](https://arxiv.org/abs/2609.37832v1) |
+| Real hard-tier accuracy | 0.655 versus 0.483 | Joint versus cacheable; n=29, directional but non-significant result | [Abstract](https://arxiv.org/abs/2609.37832v1) |
 
 ## Limitations
 
@@ -50,6 +50,10 @@ Author-reported results; no independent replication. Counts describing scope are
 
 The evidence supports the specific settings above. Only abstract/page-level claims checked; detailed tables pending. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
 
+## Verification audit
+
+Rechecked 2026-12-01: **clarified**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#cacheable-rule-following) for corrections and remaining verification limits.
+
 ## Related notes
 
 - [Jeva: System One Models from First Principles](../jeva/notes.md)
@@ -60,7 +64,7 @@ The evidence supports the specific settings above. Only abstract/page-level clai
 
 - **Checked:** 2026-12-01.
 - **Status:** `primary-abstract-checked`.
-- **Material inspected:** Primary abstract and metadata.
+- **Material inspected:** HTML abstract and introduction.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

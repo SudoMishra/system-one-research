@@ -34,6 +34,7 @@ Author-reported results; no independent replication. Counts describing scope are
 |---|---|---|---|
 | At 1,500 tokens | +4.1 pp overall; +8.6 pp on truncated items | Against forced answering; 17 pairs significant under Holm-corrected bootstrap tests | [Abstract](https://arxiv.org/abs/2610.25768v2) |
 | Held-out-fold policy | 71.3% estimated cost saving; 0.58 pp accuracy loss | Relative to full runs; offline replay estimate, not live latency | [Abstract](https://arxiv.org/abs/2610.25768v2) |
+| Static-budget control | 63.3% saving; −0.13 pp accuracy versus full run | Tuned cap selected out of fold; auto adds 8.0 cost-percentage points of saving and loses a further 0.45 accuracy pp. Not all 71.3% is due to adaptive stopping | [§4.2 / Table 5](https://arxiv.org/html/2610.25768v2) |
 | Question-only control | 68.0% versus 65.5% | Jev without trace versus 500-token forced answering, averaged across benchmarks | [Abstract](https://arxiv.org/abs/2610.25768v2) |
 
 ## Limitations
@@ -48,7 +49,11 @@ Author-reported results; no independent replication. Counts describing scope are
 
 ## Critical assessment and next verification step
 
-The evidence supports the specific settings above. Only abstract/page-level claims checked; detailed tables pending. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+The evidence supports the specific settings above. The retained claims were rechecked against the named primary sections; this is not an exhaustive paper audit. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+
+## Verification audit
+
+Rechecked 2026-12-01: **clarified**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#truncated-reasoning) for corrections and remaining verification limits.
 
 ## Related notes
 
@@ -59,8 +64,8 @@ The evidence supports the specific settings above. Only abstract/page-level clai
 ## Source verification status
 
 - **Checked:** 2026-12-01.
-- **Status:** `primary-abstract-checked`.
-- **Material inspected:** Primary abstract and metadata.
+- **Status:** `primary-sections-checked`.
+- **Material inspected:** Abstract; §4.2/Table 5; §5.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

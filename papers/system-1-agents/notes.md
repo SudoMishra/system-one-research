@@ -32,13 +32,14 @@ Author-reported results; no independent replication. Counts describing scope are
 
 | Metric / observation | Exact reported value | Evaluation context | Primary-source locator |
 |---|---|---|---|
-| Tool selection or correct decline | 97.0% versus best LLM 95.2% | Request-level evaluation over 1,952 requests | [Abstract](https://arxiv.org/abs/2611.21053v1) |
+| Tool selection or correct decline | 97.0% versus best LLM 95.2% | pplx-decider-27b compiler-based agent; 1,894/1,952 requests, 95% CI [96.2,97.7]; not fully-correct-call accuracy | [Table 1; Extended Data Table 3](https://arxiv.org/html/2611.21053v1) |
 | Stated argument filling | 97.0% of 6,056 values | Argument-level metric; separate denominator from requests | [Abstract](https://arxiv.org/abs/2611.21053v1) |
-| Invented-content calls | 0 versus 5.5–19.7% | System 1 versus local LLM calls in evaluated catalogue | [Abstract](https://arxiv.org/abs/2611.21053v1) |
+| Fully correct requests | 1,832/1,952 (93.9%), 95% CI [92.7,94.8] | pplx-decider-27b; tool choice/decline and required arguments together | [Extended Data Table 3](https://arxiv.org/html/2611.21053v1) |
+| Invented-content calls | 0 versus 5.5–19.7% | Across 10,888 System 1 calls; paper’s conservative adjusted LLM range. A value anywhere in the request is counted grounded, even if bound incorrectly | [Results; Extended Data Table 7](https://arxiv.org/html/2611.21053v1) |
 
 ## Limitations
 
-**Author-stated or extraction boundary:** Full multi-step execution and compiler-coverage limitations have not been audited.
+**Author-stated or extraction boundary:** Results measure request assessment/tool calling, not a general long-horizon clinical workflow. Results explicitly state the groundedness test undercounts hallucination; a written value bound to the wrong parameter remains an error. Compiler coverage and execution correctness need separate tests.
 
 **Independent assessment:** A compiler can exclude the correct value or tool. No invented content does not imply correct tool choice, argument binding or scientific analysis.
 
@@ -48,7 +49,11 @@ Author-reported results; no independent replication. Counts describing scope are
 
 ## Critical assessment and next verification step
 
-The evidence supports the specific settings above. Only abstract/page-level claims checked; detailed tables pending. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+The evidence supports the specific settings above. The retained claims were rechecked against the named primary sections; this is not an exhaustive paper audit. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+
+## Verification audit
+
+Rechecked 2026-12-01: **clarified**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#system-1-agents) for corrections and remaining verification limits.
 
 ## Related notes
 
@@ -59,8 +64,8 @@ The evidence supports the specific settings above. Only abstract/page-level clai
 ## Source verification status
 
 - **Checked:** 2026-12-01.
-- **Status:** `primary-abstract-checked`.
-- **Material inspected:** Primary abstract and metadata.
+- **Status:** `primary-sections-checked`.
+- **Material inspected:** Abstract; Results; Table 1; Extended Data Tables3,7.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

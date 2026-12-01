@@ -23,7 +23,7 @@ Empirical miscalibration analysis and practical comparison of post-processing me
 
 ## Methodology
 
-Image and document classifiers; evaluate architecture/training factors and post-processing calibration.
+Image and document classifiers; evaluate architecture/training factors and post-processing calibration. §4.2 fits one positive scalar temperature by validation NLL; it preserves the class argmax.
 
 ## Main findings and evaluation context
 
@@ -32,11 +32,11 @@ Author-reported results; no independent replication. Counts describing scope are
 | Metric / observation | Exact reported value | Evaluation context | Primary-source locator |
 |---|---|---|---|
 | Main finding | Temperature scaling effective on most tested datasets | Publisher abstract; no exact ECE cell extracted here | [PMLR abstract](https://proceedings.mlr.press/v70/guo17a.html) |
-| Empirical metrics | Pending table extraction | No invented ECE or universal calibration guarantee | [Verification boundary](https://proceedings.mlr.press/v70/guo17a.html) |
+| CIFAR-100 ResNet-110 ECE | 16.53% uncalibrated → 1.26% temperature scaling | Table 1 uses 15 ECE bins; same classifier, one validation-fitted temperature, not an accuracy gain | [PDF §4.2 / Table 1, p.1326](https://proceedings.mlr.press/v70/guo17a/guo17a.pdf) |
 
 ## Limitations
 
-**Author-stated or extraction boundary:** The proceedings landing page does not include the full limitations discussion.
+**Author-stated or extraction boundary:** The publisher record, §4.2 and Table 1 were inspected; a complete experimental and limitations audit remains open.
 
 **Independent assessment:** A fixed temperature does not guarantee conditional calibration, calibrated abstention or robustness after changing schema and distribution.
 
@@ -46,7 +46,11 @@ Author-reported results; no independent replication. Counts describing scope are
 
 ## Critical assessment and next verification step
 
-The evidence supports the specific settings above. Only abstract/page-level claims checked; detailed tables pending. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+The evidence supports the specific settings above. The retained claims were rechecked against the named primary sections; this is not an exhaustive paper audit. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+
+## Verification audit
+
+Rechecked 2026-12-01: **expanded**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#modern-neural-calibration) for corrections and remaining verification limits.
 
 ## Related notes
 
@@ -57,8 +61,8 @@ The evidence supports the specific settings above. Only abstract/page-level clai
 ## Source verification status
 
 - **Checked:** 2026-12-01.
-- **Status:** `primary-page-checked`.
-- **Material inspected:** Primary webpage and displayed bibliographic metadata.
+- **Status:** `primary-sections-checked`.
+- **Material inspected:** Publisher metadata; PDF §4.2; Table1 (printed p.1326).
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

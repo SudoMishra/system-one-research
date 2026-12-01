@@ -32,13 +32,13 @@ Author-reported results; no independent replication. Counts describing scope are
 
 | Metric / observation | Exact reported value | Evaluation context | Primary-source locator |
 |---|---|---|---|
-| Binary flips | 11.7–22.4% Tev1-0.8B; 0.1–0.2% Tev1-4B | Directional question-bundling conditions; checkpoint-specific, not a universal scaling law | [Abstract](https://arxiv.org/abs/2611.12521v1) |
+| Binary flips | Tev1-0.8B: 11.7% at N=900; 22.4% on N=450 subset; Tev1-4B: 0.1–0.2% | Noul answer flips when two questions are bundled; different cohorts, not uncertainty bounds or a scaling law | [Abstract; §5.1](https://arxiv.org/html/2611.12521v1) |
 | Shift calibration | ECE_w 0.030–0.087 versus 0.144 / 0.378 | ≥4B System 1 versus logprob / JSON baselines under syntactic shifts | [Abstract](https://arxiv.org/abs/2611.12521v1) |
 | Prompt-injection AUROC | 0.988–0.998 | Tensor Trust N=250, ≥4B models; not general security certification | [Abstract](https://arxiv.org/abs/2611.12521v1) |
 
 ## Limitations
 
-**Author-stated or extraction boundary:** Full limitations and per-condition table denominators remain to be extracted.
+**Author-stated or extraction boundary:** §6.1 identifies templated triage rather than natural clinical records, class-balanced evaluation rather than deployment base rates, and one 16 GB consumer GPU using GGUF Q8_0 (≤9B) / Q4_K_M (27B). These settings limit throughput and deployment generalization; the complete per-condition table audit remains open.
 
 **Independent assessment:** Synthetic gates test attribution recovery under known triggers, not complete causal explanations of natural decisions.
 
@@ -48,7 +48,11 @@ Author-reported results; no independent replication. Counts describing scope are
 
 ## Critical assessment and next verification step
 
-The evidence supports the specific settings above. Only abstract/page-level claims checked; detailed tables pending. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+The evidence supports the specific settings above. The retained claims were rechecked against the named primary sections; this is not an exhaustive paper audit. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+
+## Verification audit
+
+Rechecked 2026-12-01: **clarified**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#confidence-perturbation-audit) for corrections and remaining verification limits.
 
 ## Related notes
 
@@ -59,8 +63,8 @@ The evidence supports the specific settings above. Only abstract/page-level clai
 ## Source verification status
 
 - **Checked:** 2026-12-01.
-- **Status:** `primary-abstract-checked`.
-- **Material inspected:** Primary abstract and metadata.
+- **Status:** `primary-sections-checked`.
+- **Material inspected:** Abstract; §5.1; §6.1.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

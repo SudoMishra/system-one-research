@@ -16,7 +16,7 @@ essential = sorted((e for e in entries if e.get('essential')), key=lambda e: e['
 additional = sorted((e for e in entries if not e.get('essential')), key=lambda e: (e['theme'], e['title']))
 index = ['# Bibliography and note index', '',
          'Checked 2026-12-01. Essential order is the exact checklist supplied by the user.', '',
-         'All quantitative results are author-reported. Read the [verification ledger](sources/verification-status.md) and [source conflicts](sources/conflicts.md) before citing.', '',
+         'All quantitative results are author-reported. Read the [verification ledger](sources/verification-status.md), [35-note audit](sources/note-audit-2026-12-01.md) and [source conflicts](sources/conflicts.md) before citing.', '',
          '## Essential 18 resources', '', '| # | Note | Type | Verification |', '|---|---|---|---|']
 for e in essential:
     index.append(f"| {e['essential']} | {link(e)} | {e['kind']} | `{e['status']}` |")
@@ -58,6 +58,7 @@ for e in sorted(entries, key=lambda e: e['bibkey']):
 
 counts = Counter(e['status'] for e in entries)
 ledger = ['# Source verification ledger', '', 'Audit date: 2026-12-01. No independent replication was attempted.', '',
+          'All 35 notes received a second claim-level review; see the [audit report](note-audit-2026-12-01.md) and [structured audit](note-audit-2026-12-01.json). Statuses describe inspection depth, not replication or publication readiness.', '',
           '## Status definitions', '',
           '- `primary-abstract-checked`: source identity, metadata and abstract inspected; no full-table audit.',
           '- `primary-page-checked`: author/publisher page inspected; manuscript-level conclusions remain limited.',

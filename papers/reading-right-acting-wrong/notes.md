@@ -37,7 +37,7 @@ Author-reported results; no independent replication. Counts describing scope are
 
 ## Limitations
 
-**Author-stated or extraction boundary:** The abstract frames the answer as behavioral and labels the work preliminary.
+**Author-stated or extraction boundary:** The abstract frames the answer as behavioral; the arXiv record’s Comments field calls the findings preliminary. §10 limits the study to frozen-trace decisions, not closed-loop execution, and notes incomplete natural-state probes and known action/location label issues retained with sensitivity analyses.
 
 **Independent assessment:** Probes can omit decisive information, and separately answered probes do not show those facts were represented during the action pass.
 
@@ -49,6 +49,10 @@ Author-reported results; no independent replication. Counts describing scope are
 
 The evidence supports the specific settings above. Selected listed sections/tables checked; not exhaustive. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
 
+## Verification audit
+
+Rechecked 2026-12-01: **clarified**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#reading-right-acting-wrong) for corrections and remaining verification limits.
+
 ## Related notes
 
 - [Understanding System One Models Using Interpretability Tools](../interpretability-blog/notes.md)
@@ -59,7 +63,7 @@ The evidence supports the specific settings above. Selected listed sections/tabl
 
 - **Checked:** 2026-12-01.
 - **Status:** `primary-sections-checked`.
-- **Material inspected:** Abstract; Table 2; §5.1.
+- **Material inspected:** Abstract and arXiv comments; Table 2; §10.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

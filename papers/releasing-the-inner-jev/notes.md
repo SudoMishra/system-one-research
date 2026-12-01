@@ -24,7 +24,7 @@ Letter-logit readout baseline, supervised LoRA recipe, initialized decision head
 
 ## Methodology
 
-Four instruction-tuned backbones; decision training and type-specific temperature calibration.
+Four instruction-tuned backbones; LoRA and initialized decision-head training, with model averaging across three seeds. §4 fits temperatures by question type, constrained to T≥1. The released serving code additionally snaps yes/no probabilities between 0.2 and 0.8 to 0.199 or 0.801; the output pipeline is therefore more than temperature scaling.
 
 ## Main findings and evaluation context
 
@@ -49,6 +49,10 @@ Author-reported results; no independent replication. Counts describing scope are
 
 The evidence supports the specific settings above. Selected listed sections/tables checked; not exhaustive. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
 
+## Verification audit
+
+Rechecked 2026-12-01: **clarified**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#releasing-the-inner-jev) for corrections and remaining verification limits.
+
 ## Related notes
 
 - [Small Heads, Strong Decisions: A Controlled Study of Typed-Decision Models](../small-heads-strong-decisions/notes.md)
@@ -59,7 +63,7 @@ The evidence supports the specific settings above. Selected listed sections/tabl
 
 - **Checked:** 2026-12-01.
 - **Status:** `primary-sections-checked`.
-- **Material inspected:** Abstract; §3 scoring; §4 readout/calibration; Table 2.
+- **Material inspected:** Abstract; §§3–4; Table 2; §6.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

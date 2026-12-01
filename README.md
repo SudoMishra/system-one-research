@@ -13,6 +13,7 @@ The initial collection contains **35 individual notes**, including the user's **
 - [Paper and resource index](INDEX.md) — all notes and the essential reading order.
 - [BibTeX bibliography](bibliography.bib) — primary-source metadata; preprints are not assigned unverified conference venues.
 - [Source verification ledger](sources/verification-status.md) and [JSON registry](sources/registry.json).
+- [Verification audit of all 35 notes](sources/note-audit-2026-12-01.md) — corrections, claim-level checks and unresolved issues.
 - [Source conflicts](sources/conflicts.md) — especially the conflicting ABACUS arXiv abstract versus HTML/PDF.
 - [Handoff provenance and scope decisions](sources/handoff-context.md).
 - [Discovery resources and model interfaces](resources/README.md).
@@ -27,7 +28,7 @@ Each note separates author-reported claims, author-stated limitations, extractio
 
 Metrics retain their model, task, split, unit and reported uncertainty where inspected. Missing denominators, hardware, table cells or uncertainty are identified rather than filled in. “Capability,” benchmark scores, pair accuracy, agreement, per-action accuracy and episode success are different quantities. Speedups retain baseline and cost boundaries.
 
-This is a curated initial review, not an exhaustive systematic review or a completed full-text audit of every entry. The source status identifies what is ready to quote and what needs further checking. Research gaps are candidate questions, not certified novelty claims. Numerical observations from the user's DiCoNLI experiments are not included without configurations and evaluation artifacts.
+This is a curated initial review, not an exhaustive systematic review or a completed full-text audit of every entry. A second audit rechecked all 35 notes against primary material and corrected metric scope, serving context, metadata and source attribution. Source statuses describe inspection depth; they do not by themselves certify a claim as ready for publication. Research gaps are candidate questions, not certified novelty claims. Numerical observations from the user's DiCoNLI experiments are not included without configurations and evaluation artifacts.
 
 ## Maintaining the collection
 

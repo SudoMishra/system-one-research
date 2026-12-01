@@ -33,8 +33,8 @@ Author-reported results; no independent replication. Counts describing scope are
 | Metric / observation | Exact reported value | Evaluation context | Primary-source locator |
 |---|---|---|---|
 | Coverage | 24 cognitive tasks; 27 evaluation modes | Benchmark composition, not accuracy | [Abstract](https://arxiv.org/abs/2611.00911v2) |
-| RLWM / WCST | Jev 89.5% / 28.5% accuracy | RLWM under human-block histories; WCST result in task-specific protocol; not comparable denominators | [§4.3](https://arxiv.org/html/2611.00911v2) |
-| Matched latency ratio | 1.0024–1.0202× | One-token generation / legal-choice forward pass; Llama and Qwen; 200 paired inputs in six modes; matched hardware/cache; not answer-validity evaluation | [§4.5; Appendix C](https://arxiv.org/html/2611.00911v2) |
+| RLWM / WCST | Jev 89.5% / 28.5% accuracy | RLWM under human-block histories; WCST autonomous correct-choice rate; different protocols and denominators | [§4.3](https://arxiv.org/html/2611.00911v2) |
+| Matched latency ratio | 1.0024–1.0202× | One-token generation / legal-choice forward pass; Llama and Qwen; 200 paired inputs in each of six modes; matched hardware/cache; not answer-validity evaluation | [§4.5; Appendix C](https://arxiv.org/html/2611.00911v2) |
 
 ## Limitations
 
@@ -50,6 +50,10 @@ Author-reported results; no independent replication. Counts describing scope are
 
 The evidence supports the specific settings above. Selected sections/tables checked; complete protocol/code/data audit pending. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
 
+## Verification audit
+
+Rechecked 2026-12-01: **clarified**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#s1cogbench) for corrections and remaining verification limits.
+
 ## Related notes
 
 - [System1-Arena: Which Decisions Can Be Left to System 1?](../system1-arena/notes.md)
@@ -60,7 +64,7 @@ The evidence supports the specific settings above. Selected sections/tables chec
 
 - **Checked:** 2026-12-01.
 - **Status:** `primary-sections-checked`.
-- **Material inspected:** Abstract; §4.3–4.5; Limitations; Appendix C timing protocol.
+- **Material inspected:** Table 1; §§4.3,4.5; Appendix C.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

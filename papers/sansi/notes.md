@@ -33,8 +33,8 @@ Author-reported results; no independent replication. Counts describing scope are
 | Metric / observation | Exact reported value | Evaluation context | Primary-source locator |
 |---|---|---|---|
 | Decision accuracy | 72.0%; +13.5 pp over matched non-looped shape | 10,027 test decisions from 59 sources | [Abstract](https://arxiv.org/html/2610.07730v2) |
-| RL judge | 37.0% → 52.1% graded correct | 3,000 2WikiMultiHopQA test questions after 400 GRPO steps; eight-loop reward, three training seeds | [§5; Table 43](https://arxiv.org/html/2610.07730v2) |
-| Exact match | 32.5 → 32.2 | Same verifier case study; graded correctness gain is not EM gain | [Appendix I.4](https://arxiv.org/html/2610.07730v2) |
+| RL judge | 37.0% → 52.1% ±1.9 graded correct (training-seed SD) | 3,000 2WikiMultiHopQA test questions after 400 GRPO steps; eight-loop reward, three training seeds | [§8; Appendix I, Table 43](https://arxiv.org/html/2610.07730v2) |
+| Exact match (%) | 32.5 → 32.2 ±3.8 (training-seed SD) | Same verifier case study; graded correctness gain is not EM gain | [Appendix I.4](https://arxiv.org/html/2610.07730v2) |
 
 ## Limitations
 
@@ -50,6 +50,10 @@ Author-reported results; no independent replication. Counts describing scope are
 
 The evidence supports the specific settings above. Selected listed sections/tables checked; not exhaustive. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
 
+## Verification audit
+
+Rechecked 2026-12-01: **clarified**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#sansi) for corrections and remaining verification limits.
+
 ## Related notes
 
 - [LEV: Thinking Fast and Deep with Looped Decision Models](../lev/notes.md)
@@ -60,7 +64,7 @@ The evidence supports the specific settings above. Selected listed sections/tabl
 
 - **Checked:** 2026-12-01.
 - **Status:** `primary-sections-checked`.
-- **Material inspected:** Abstract; verifier case study; Tables 43–45; Appendix I.4.
+- **Material inspected:** §§1,5.1,8; Tables 43–45; Appendix I.4.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

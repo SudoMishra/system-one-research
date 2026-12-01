@@ -48,6 +48,10 @@ Author-reported results; no independent replication. Counts describing scope are
 
 The evidence supports the specific settings above. Only abstract/page-level claims checked; detailed tables pending. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
 
+## Verification audit
+
+Rechecked 2026-12-01: **confirmed**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#jev-survey) for corrections and remaining verification limits.
+
 ## Related notes
 
 - [The Hitchhiker's Guide to System 1 Models: Fast Decision-Making Beyond LLMS](../hitchhikers-guide/notes.md)
@@ -58,7 +62,7 @@ The evidence supports the specific settings above. Only abstract/page-level clai
 
 - **Checked:** 2026-12-01.
 - **Status:** `primary-page-checked`.
-- **Material inspected:** Primary webpage and displayed bibliographic metadata.
+- **Material inspected:** Landing-page metadata, abstract and citation.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

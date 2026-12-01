@@ -34,13 +34,13 @@ Author-reported results; no independent replication. Counts describing scope are
 |---|---|---|---|
 | Permutation flips | Jeva-4B 0.00%; Jev-1.13.0 17.00% | Typed Decisions Choice permutations; candidate-aligned mean TV for Jeva 3.17e-08 | [Table 2](https://arxiv.org/html/2610.18773v2) |
 | Scaling | 2,048 options; over 2× median-latency speedup | Native full-set scoring versus recursive selection; diagnostic setting | [§1](https://arxiv.org/html/2610.18773v2) |
-| Caching | Over 20× median-latency speedup | Newly assembled long-document candidate sets; reuse condition matters | [§1](https://arxiv.org/html/2610.18773v2) |
+| Caching | Over 20× median-latency speedup | MLDR novel candidate sets: 50 matched queries, 100% individual-option reuse; p50 2,102.0→75.1 ms (27.98× ratio); median paired speedup 27.86× | [§4.4 / Figure 9](https://arxiv.org/html/2610.18773v2) |
 
 ## Limitations
 
 **Author-stated or extraction boundary:** The reported invariance is empirical to numerical precision under tested permutations, alongside a structural argument.
 
-**Independent assessment:** Warm candidate caches and long documents are workload assumptions. This is not a direct experimental comparison with Certo's rule-transfer study.
+**Independent assessment:** Warm candidate caches and long documents are workload assumptions. No decisions change across cache conditions, but probabilities are not identical: §4.4 reports a maximum absolute difference of 0.00736. MLDR priming is charged separately and excluded from the request timings. This is not a direct experimental comparison with Certo's rule-transfer study.
 
 ## Remaining gaps and research opportunities
 
@@ -49,6 +49,10 @@ Author-reported results; no independent replication. Counts describing scope are
 ## Critical assessment and next verification step
 
 The evidence supports the specific settings above. Selected listed sections/tables checked; not exhaustive. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+
+## Verification audit
+
+Rechecked 2026-12-01: **clarified**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#jeva) for corrections and remaining verification limits.
 
 ## Related notes
 
@@ -60,7 +64,7 @@ The evidence supports the specific settings above. Selected listed sections/tabl
 
 - **Checked:** 2026-12-01.
 - **Status:** `primary-sections-checked`.
-- **Material inspected:** §1; Table 2.
+- **Material inspected:** §1; Table 2; §§4.3–4.4.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

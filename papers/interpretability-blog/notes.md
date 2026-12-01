@@ -3,7 +3,7 @@
 ## Bibliographic metadata
 
 - **Authors:** Basil Labib
-- **Date / reviewed version:** October 2026 (citation on post; exact day not established); live post accessed 2026-12-01.
+- **Date / reviewed version:** 4 October 2026 (displayed post date); live post accessed 2026-12-01.
 - **Type / venue:** blog; Author blog; non-paper, not peer reviewed.
 - **Primary source:** [Source record](https://basillabib.com/post/understanding-system-one-models-using-interpretability-tools/); [reviewed version](https://basillabib.com/post/understanding-system-one-models-using-interpretability-tools/).
 - **BibTeX key:** `interpretability_blog`.
@@ -48,6 +48,10 @@ Author-reported results; no independent replication. Counts describing scope are
 
 The evidence supports the specific settings above. Selected listed sections/tables checked; not exhaustive. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
 
+## Verification audit
+
+Rechecked 2026-12-01: **corrected**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#interpretability-blog) for corrections and remaining verification limits.
+
 ## Related notes
 
 - [Reading Right, Acting Wrong: Diagnosing Decision Failures of System One Models in Agent Loops](../reading-right-acting-wrong/notes.md)
@@ -58,7 +62,7 @@ The evidence supports the specific settings above. Selected listed sections/tabl
 
 - **Checked:** 2026-12-01.
 - **Status:** `primary-sections-checked`.
-- **Material inspected:** Setup; decision-formation and guardrail sections; Limitations and Future Work.
+- **Material inspected:** Page date; decision formation; guardrails; limitations.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

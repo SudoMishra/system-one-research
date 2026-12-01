@@ -4,7 +4,7 @@
 
 - **Authors:** Xialie Zhuang, Zunhai Su, Jia Pan, Ngai Wong, Guanhua Chen, Chuan-Wei Kuo
 - **Date / reviewed version:** Submitted on 12 Oct 2026 (v1), last revised 20 Oct 2026 (this version, v2); v2.
-- **Type / venue:** preprint; arXiv preprint; conference acceptance not verified.
+- **Type / venue:** technical-report; arXiv technical report (record comments); peer review not verified.
 - **Primary source:** [Source record](https://arxiv.org/abs/2610.17309); [reviewed version](https://arxiv.org/abs/2610.17309v2).
 - **Identifier:** arXiv:2610.17309; [DOI](https://doi.org/10.48550/arXiv.2610.17309).
 - **BibTeX key:** `startlux_decision`.
@@ -33,7 +33,7 @@ Author-reported results; no independent replication. Counts describing scope are
 
 | Metric / observation | Exact reported value | Evaluation context | Primary-source locator |
 |---|---|---|---|
-| DecisionPivot pair accuracy gain | +11.5–18.4 points | AutoThink versus size-matched Instant counterparts; pair metric requires contrast-pair correctness | [Abstract](https://arxiv.org/abs/2610.17309v2) |
+| DecisionPivot pair accuracy gain | +18.4 / +12.4 / +11.5 pp at 4B / 9B / 27B | AutoThink versus size-matched Instant checkpoints; not the same AutoThink checkpoint with reasoning disabled. Pair metric requires both decisions correct | [§4.3](https://arxiv.org/html/2610.17309v2) |
 | Reasoning reductions | Up to 65% shorter; up to +48 pp termination | RLCD² versus pre-RL traces under a generation limit; maxima across settings | [Abstract](https://arxiv.org/abs/2610.17309v2) |
 | Development score | 27B AutoThink 73.4 | Public subset of Decision Index 0.3; author website says used for model/recipe selection | [Abstract; project website FAQ](https://decision.startlux.com/) |
 
@@ -49,7 +49,11 @@ Author-reported results; no independent replication. Counts describing scope are
 
 ## Critical assessment and next verification step
 
-The evidence supports the specific settings above. Only abstract/page-level claims checked; detailed tables pending. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+The evidence supports the specific settings above. The retained claims were rechecked against the named primary sections; this is not an exhaustive paper audit. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+
+## Verification audit
+
+Rechecked 2026-12-01: **clarified**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#startlux-decision) for corrections and remaining verification limits.
 
 ## Related notes
 
@@ -60,8 +64,8 @@ The evidence supports the specific settings above. Only abstract/page-level clai
 ## Source verification status
 
 - **Checked:** 2026-12-01.
-- **Status:** `primary-abstract-checked`.
-- **Material inspected:** Primary abstract and metadata.
+- **Status:** `primary-sections-checked`.
+- **Material inspected:** Abstract and arXiv Comments; §4.3; §5.2; project website.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

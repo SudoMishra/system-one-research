@@ -32,7 +32,7 @@ Author-reported results; no independent replication. Counts describing scope are
 
 | Metric / observation | Exact reported value | Evaluation context | Primary-source locator |
 |---|---|---|---|
-| Coverage | 92k questions; 105 tasks; 268 public sources; 138 environments | Benchmark composition | [Abstract](https://arxiv.org/abs/2610.21244v1) |
+| Coverage | 92,125 questions; 105 tasks; 268 public sources; 138 environments | Full corpus. §4 static model comparison covers 85,305 questions / 94 tasks; remaining static game/embodied questions are excluded from that comparison | [Abstract; §§3.3–4](https://arxiv.org/html/2610.21244v1) |
 | Latency | One-quarter of fast closed-LLM latency | Largest System-1 models on non-agentic tasks; abstract aggregate, exact model/hardware cells not extracted | [Abstract](https://arxiv.org/abs/2610.21244v1) |
 | Agent steps / episode success | Jev 1.13: 67.8% / 17.4%; Vega-27B: 67.8% / 26.5%; Gemma-4-31B: 71.3% / 32.9% | Step accuracy averages seven tasks, 3,481 steps; closed-loop table covers 127 environments, distinct from 138 total benchmark environments | [Table 2](https://arxiv.org/html/2610.21244v1) |
 
@@ -50,6 +50,10 @@ Author-reported results; no independent replication. Counts describing scope are
 
 The evidence supports the specific settings above. Selected sections/tables checked; complete protocol/code/data audit pending. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
 
+## Verification audit
+
+Rechecked 2026-12-01: **clarified**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#system1-arena) for corrections and remaining verification limits.
+
 ## Related notes
 
 - [S1CogBench: What System One Decision Models Can and Cannot Do on Cognitive Experiments](../s1cogbench/notes.md)
@@ -60,7 +64,7 @@ The evidence supports the specific settings above. Selected sections/tables chec
 
 - **Checked:** 2026-12-01.
 - **Status:** `primary-sections-checked`.
-- **Material inspected:** Abstract; Table 2 agentic metrics and denominators.
+- **Material inspected:** Abstract; §§3.3–4; Table 2.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

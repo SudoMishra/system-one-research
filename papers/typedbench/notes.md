@@ -52,6 +52,10 @@ The abstract/body wording conflict about encoder versus decoder policy performan
 
 The evidence supports the specific settings above. Selected listed sections/tables checked; not exhaustive. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
 
+## Verification audit
+
+Rechecked 2026-12-01: **confirmed-conflict**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#typedbench) for corrections and remaining verification limits.
+
 ## Related notes
 
 - [Calibration and Risk-Budgeted Decisions with System One Models](../calibration-risk-budgeting/notes.md)
@@ -61,8 +65,8 @@ The evidence supports the specific settings above. Selected listed sections/tabl
 ## Source verification status
 
 - **Checked:** 2026-12-01.
-- **Status:** `primary-sections-checked`.
-- **Material inspected:** §3.4–3.6; §4.1–4.2.
+- **Status:** `primary-source-conflict`.
+- **Material inspected:** HTML and abstract-page abstracts; §3.4; Table 3.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

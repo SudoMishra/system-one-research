@@ -1,0 +1,282 @@
+[
+  {
+    "slug": "releasing-the-inner-jev",
+    "result": "clarified",
+    "source": "https://arxiv.org/html/2610.17205v2",
+    "sections": "Abstract; §§3–4; Table 2; §6",
+    "finding": "Headline scores and data count match. Added model averaging and the serving-time yes/no probability snap so temperature scaling is not presented as the entire probability pipeline.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "small-heads-strong-decisions",
+    "result": "confirmed",
+    "source": "https://arxiv.org/html/2611.15592v4",
+    "sections": "Abstract; Tables 3–5 and captions",
+    "finding": "All retained head-size, ID/OOD accuracy and batched timing values match; one-seed and throughput caveats already correct.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "jeva",
+    "result": "clarified",
+    "source": "https://arxiv.org/html/2610.18773v2",
+    "sections": "§1; Table 2; §§4.3–4.4",
+    "finding": "Numbers match. Added exact cache-reuse timing. Unchanged decisions do not mean identical probabilities: the maximum reported absolute probability difference is 0.00736.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "cacheable-rule-following",
+    "result": "clarified",
+    "source": "https://arxiv.org/html/2609.37832v1",
+    "sections": "HTML abstract and introduction",
+    "finding": "Metrics match. Added the short-tier paired interval and explicitly labeled the hard-tier comparison non-significant.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "narrow-decision-models",
+    "result": "expanded",
+    "source": "https://arxiv.org/html/2610.25553v1",
+    "sections": "Abstract; §4.1; §10.6; §12",
+    "finding": "The original 91% was correctly described as agreement. Added the body’s 91.2% on 9,092 documents, its comparator and uncertainty; the abstract rounds this result.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "typedbench",
+    "result": "confirmed-conflict",
+    "source": "https://arxiv.org/html/2610.11392v2",
+    "sections": "HTML and abstract-page abstracts; §3.4; Table 3",
+    "finding": "Retained table numbers and ECE protocol match. Abstract-page versus HTML wording conflict persists and stays flagged.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "labels-override-definitions",
+    "result": "clarified",
+    "source": "https://arxiv.org/html/2610.02586v1",
+    "sections": "Abstract; Figure 1; §7",
+    "finding": "Numbers match. Replaced ambiguous “bidirectional prompt-rendering” with reciprocal label-rendering edits; this intervention does not change attention direction.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "confidence-perturbation-audit",
+    "result": "clarified",
+    "source": "https://arxiv.org/html/2611.12521v1",
+    "sections": "Abstract; §5.1; §6.1",
+    "finding": "Metrics match. Separated 11.7% at N=900 from 22.4% on the N=450 subset. Added quantized single-GPU and balanced-cohort limits.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "system1-arena",
+    "result": "clarified",
+    "source": "https://arxiv.org/html/2610.21244v1",
+    "sections": "Abstract; §§3.3–4; Table 2",
+    "finding": "Numbers match. Distinguish total 92,125-question corpus from 85,305-question static model comparison and retain 127 versus 138 environment distinction.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "s1cogbench",
+    "result": "clarified",
+    "source": "https://arxiv.org/html/2611.00911v2",
+    "sections": "Table 1; §§4.3,4.5; Appendix C",
+    "finding": "Scores match. Made explicit that timing uses 200 paired inputs in each of six modes. WCST is autonomous accuracy, distinct from RLWM evaluated under human-block histories.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "probabilistic-coherence",
+    "result": "confirmed",
+    "source": "https://arxiv.org/html/2609.33971v1",
+    "sections": "Abstract; §5.2; Table 5",
+    "finding": "All retained deltas, intervals and TV/ECE values match. Keep the two-system and workflow interpretation boundaries.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "abacus",
+    "result": "confirmed-conflict",
+    "source": "https://arxiv.org/html/2610.25963v2",
+    "sections": "HTML abstract; §5.1; Appendix A.2/J; versioned abstract page",
+    "finding": "Full-text metrics and intervals match. Same-version abstract-page/full-text conflict remains; do not mix BBH claims with nine-task narrative study.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "reading-right-acting-wrong",
+    "result": "clarified",
+    "source": "https://arxiv.org/html/2610.18579v1",
+    "sections": "Abstract and arXiv comments; Table 2; §10",
+    "finding": "Paired outcomes match. Located the preliminary qualifier in arXiv Comments, not the abstract. Added §10 boundaries: frozen traces, incomplete probes, known label issues and no closed-loop evaluation.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "sansi",
+    "result": "clarified",
+    "source": "https://arxiv.org/html/2610.07730v2",
+    "sections": "§§1,5.1,8; Tables 43–45; Appendix I.4",
+    "finding": "Numbers match. Corrected the verifier locator to §8/Appendix I and added EM units and training-seed standard deviations. Graded correctness and exact match remain distinct.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "nestone",
+    "result": "corrected",
+    "source": "https://arxiv.org/html/2611.16321v1",
+    "sections": "§5; Tables 3–4 and captions",
+    "finding": "Corrected +0.08 pp to the decision-weighted accuracy change on the four largest benchmarks only (ΔL4). It is not weighted accuracy across all seven. The seven-benchmark macro change remains −1.56 pp.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "rlid",
+    "result": "clarified",
+    "source": "https://arxiv.org/html/2611.02455v1",
+    "sections": "§6.2; Tables 6,24–25",
+    "finding": "Numbers match. Identified 99.3% as unseen-game success and the strongest 100% row as a generative student with memory, distinct from its decision-plane teacher and the timed route.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "so-arena",
+    "result": "confirmed",
+    "source": "https://arxiv.org/html/2611.15777v1",
+    "sections": "Abstract; Table 2; §4.1.2",
+    "finding": "Counts, seventh-place reliability statement, Score cells and stability values match; distinguish this benchmark from System1-Arena.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "calibration-risk-budgeting",
+    "result": "clarified",
+    "source": "https://arxiv.org/html/2610.19811v1",
+    "sections": "§4.1; §6.2/Table 3; Appendix B.4–B.5",
+    "finding": "All exceedance counts match. Added 47 pairs × six budgets = 282 settings, the α grid, δ=0.10 and the FOR definition. Exceedance frequency is not per-example risk.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "startlux-decision",
+    "result": "clarified",
+    "source": "https://arxiv.org/html/2610.17309v2",
+    "sections": "Abstract and arXiv Comments; §4.3; §5.2; project website",
+    "finding": "Headline numbers match. Specified the pair-accuracy gains at 4B/9B/27B and distinguished Instant checkpoints from AutoThink with reasoning disabled. Classified the source as a technical report per arXiv Comments.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "lev",
+    "result": "clarified",
+    "source": "https://arxiv.org/html/2610.20951v1",
+    "sections": "Abstract; §7.2; §7.4; Appendices D/F",
+    "finding": "The depth-accuracy numbers match. Separated development savings (15–24%, 0.3–0.8 pp loss) from locked-test savings (13–22%, 0.7–1.0 pp pooled loss). Individual-panel loss exceeds one point in some settings; matched-latency gains are LevBench-specific.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "truncated-reasoning",
+    "result": "clarified",
+    "source": "https://arxiv.org/html/2610.25768v2",
+    "sections": "Abstract; §4.2/Table 5; §5",
+    "finding": "Numbers match. Added the tuned-cap baseline: 63.3% saving at a 0.13 pp loss. Auto adds 8.0 cost-percentage points of saving with another 0.45 pp loss; the entire 71.3% saving cannot be attributed to adaptive stopping.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "actor-judge-teacher",
+    "result": "clarified",
+    "source": "https://arxiv.org/html/2611.17167v1",
+    "sections": "Abstract; §3.3/Table 3; Appendix A",
+    "finding": "Success values match. The GRPO baseline is imported from GiGPO, not a newly matched rerun. The three seeds are inference/evaluation seeds, not three independent training runs.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "system-1-agents",
+    "result": "clarified",
+    "source": "https://arxiv.org/html/2611.21053v1",
+    "sections": "Abstract; Results; Table 1; Extended Data Tables3,7",
+    "finding": "Numbers match. Identified pplx-decider-27b and added fully correct requests (93.9%) and the groundedness definition. Tool/argument accuracy is distinct from complete-request correctness.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "decision-models-capability-evaluation",
+    "result": "corrected",
+    "source": "https://arxiv.org/html/2611.32368v1",
+    "sections": "§4.1/Table 2; §6.1/Table 3; §6.4/Table 8; §7",
+    "finding": "Corrected 0.084 s to local-service request wait. Identified the 97.1% winner as gpt-6-sol medium. Added AI-assisted labels, one response per case and the unresolved item-level overlap boundary for 370 cases from known training-source datasets.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "what-cant-jev-decide",
+    "result": "clarified",
+    "source": "https://arxiv.org/html/2610.24929v1",
+    "sections": "Abstract; §4.1–4.3/Table 3",
+    "finding": "Headline rounded numbers match. Added the 646 one-pass / 92 reasoning split, Qwen3.8-27B reference and 73.9% table precision. Reference-defined item selection limits generalization to computational impossibility claims.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "decision-model-bias",
+    "result": "clarified",
+    "source": "https://arxiv.org/html/2610.19619v1",
+    "sections": "Abstract; §9",
+    "finding": "Counts and 54% match. Added the limited scenario diversity and separate condition runs, which cannot exclude service-state effects.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "permutation-robust-decision-modeling",
+    "result": "confirmed",
+    "source": "https://arxiv.org/html/2610.01601v1",
+    "sections": "§V-A/Table I; arXiv record comments",
+    "finding": "Rounded flip rates match body; technical-report/no-conference metadata confirmed by arXiv comments.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "hitchhikers-guide",
+    "result": "confirmed",
+    "source": "https://arxiv.org/abs/2610.33775v2",
+    "sections": "Abstract; HTML contents/taxonomy; Disclaimer",
+    "finding": "The abstract reports 18 domains, 190 references and over 70 reproductions. These are scope claims, not a census recomputed here. Metadata spells the title’s final acronym LLMS; HTML uses LLMs.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "system-one-survey",
+    "result": "confirmed",
+    "source": "https://pozapas.github.io/system-one-models-survey/",
+    "sections": "Landing-page metadata; Abstract; At a glance; citation/cutoff",
+    "finding": "Authors, date, census and ledger counts match the website. The manuscript, supplement and independent second-rating artifacts remain unaudited; page-level status is retained.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "jev-survey",
+    "result": "confirmed",
+    "source": "https://evan-py-chen.github.io/jev-survey/",
+    "sections": "Landing-page metadata, abstract and citation",
+    "finding": "Authorship and conceptual summary match. Acceptance remains author-reported, not independently publisher-confirmed.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "interpretability-blog",
+    "result": "corrected",
+    "source": "https://basillabib.com/post/understanding-system-one-models-using-interpretability-tools/",
+    "sections": "Page date; decision formation; guardrails; limitations",
+    "finding": "Corrected the date to the visible 4 October 2026. Layer 24, 40 pairs and the initial ASR change match. Retained exploratory non-paper status and failure to generalize the guardrail to fresh attacks.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "icl-task-recognition-learning",
+    "result": "expanded",
+    "source": "https://aclanthology.org/2023.findings-acl.527.pdf",
+    "sections": "Publisher metadata/abstract; PDF §§2–4; Limitations pp.8302–8303",
+    "finding": "The qualitative claim matches. Added 16 datasets and GOLD/RANDOM/ABSTRACT manipulations. The operational TR/TL distinction does not establish a mechanistic learning algorithm.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "symbol-tuning",
+    "result": "expanded",
+    "source": "https://aclanthology.org/2023.emnlp-main.61.pdf",
+    "sections": "Publisher metadata; PDF Table1; §5/Figure5 pp.972–973",
+    "finding": "Added exact Table 1 controls: Flan-PaLM-62B improves 57.0%→71.4% without natural labels; Flan-PaLM-8B regresses 63.9%→57.6% with labels and instructions. Pinned algorithmic headline gains to models/subsets and retained their unit ambiguity.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "learn-then-test",
+    "result": "expanded",
+    "source": "https://arxiv.org/html/2110.01052v5",
+    "sections": "arXiv metadata; §1.1; §2.1/Theorem1",
+    "finding": "Expanded the guarantee to simultaneous risk control under valid p-values, FWER control and the i.i.d. setup. An empty certified set is allowed; the theorem does not guarantee individual-input correctness or protection against arbitrary drift.",
+    "checked": "2026-12-01"
+  },
+  {
+    "slug": "modern-neural-calibration",
+    "result": "expanded",
+    "source": "https://proceedings.mlr.press/v70/guo17a/guo17a.pdf",
+    "sections": "Publisher metadata; PDF §4.2; Table1 (printed p.1326)",
+    "finding": "The original abstract summary matches. Added 15-bin ECE for CIFAR-100 ResNet-110: 16.53%→1.26% with temperature scaling. The validation-fitted scalar preserves the class argmax.",
+    "checked": "2026-12-01"
+  }
+]

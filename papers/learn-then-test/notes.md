@@ -24,7 +24,7 @@ Reframe risk control as multiple hypothesis testing without refitting the underl
 
 ## Methodology
 
-Test candidate prediction policies using calibration data and valid risk tests; examples include multilabel and segmentation losses.
+In §1.1 the calibration examples are i.i.d.; the predictor is pretrained. §2.1 tests candidate policies with valid null p-values and a family-wise-error-rate (FWER) controlling procedure. Theorem 1 certifies all policies in the returned set simultaneously with probability ≥1−δ; the set may be empty. This is population-risk control over calibration-set randomness.
 
 ## Main findings and evaluation context
 
@@ -33,11 +33,11 @@ Author-reported results; no independent replication. Counts describing scope are
 | Metric / observation | Exact reported value | Evaluation context | Primary-source locator |
 |---|---|---|---|
 | Guarantee type | Finite-sample risk control | Conditional on the paper's valid sampling/testing assumptions; not a universal per-input correctness guarantee | [arXiv v5 abstract](https://arxiv.org/abs/2110.01052v5) |
-| Empirical metrics | Not extracted | Full theorem conditions and worked-example tables remain to audit | [Verification boundary](https://arxiv.org/abs/2110.01052v5) |
+| Empirical metrics | Not extracted | Worked-example metric tables and theorem proofs remain to audit | [Verification boundary](https://arxiv.org/abs/2110.01052v5) |
 
 ## Limitations
 
-**Author-stated or extraction boundary:** Full theorem assumptions and limitations have not been audited in this pass.
+**Author-stated or extraction boundary:** Theorem 1’s statement and §1.1 sampling setup were checked; full proofs and example-specific tests remain unaudited. Its guarantee requires null-valid p-values and an FWER procedure, not merely a calibrated-looking output.
 
 **Independent assessment:** Do not transfer a guarantee to drifted or adaptively reused data without proving the required assumptions. A rejected policy may offer no useful coverage.
 
@@ -47,7 +47,11 @@ Author-reported results; no independent replication. Counts describing scope are
 
 ## Critical assessment and next verification step
 
-The evidence supports the specific settings above. Only abstract/page-level claims checked; detailed tables pending. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+The evidence supports the specific settings above. The retained claims were rechecked against the named primary sections; this is not an exhaustive paper audit. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+
+## Verification audit
+
+Rechecked 2026-12-01: **expanded**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#learn-then-test) for corrections and remaining verification limits.
 
 ## Related notes
 
@@ -58,8 +62,8 @@ The evidence supports the specific settings above. Only abstract/page-level clai
 ## Source verification status
 
 - **Checked:** 2026-12-01.
-- **Status:** `primary-abstract-checked`.
-- **Material inspected:** Primary abstract and metadata.
+- **Status:** `primary-sections-checked`.
+- **Material inspected:** arXiv metadata; §1.1; §2.1/Theorem1.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

@@ -32,11 +32,13 @@ Author-reported results; no independent replication. Counts describing scope are
 
 | Metric / observation | Exact reported value | Evaluation context | Primary-source locator |
 |---|---|---|---|
-| List Functions / Simple Turing Concepts | Up to 18.2% / 15.3% better performance | Publisher abstract's wording; relative-percent versus percentage-point interpretation not resolved here | [ACL Anthology abstract](https://aclanthology.org/2023.emnlp-main.61/) |
+| Unseen-task ICL accuracy | Flan-PaLM-62B 57.0%→71.4%, +14.4 pp | Eleven-task average, instructions present, natural labels absent; Table 1. The pp change is calculated from reported accuracies | [PDF Table 1, p.972](https://aclanthology.org/2023.emnlp-main.61.pdf) |
+| Natural-label regression | Flan-PaLM-8B 63.9%→57.6%, −6.3 pp | Same Table 1, instructions and natural labels both present; gains do not hold for all sizes/settings | [PDF Table 1, p.972](https://aclanthology.org/2023.emnlp-main.61.pdf) |
+| List Functions / Simple Turing Concepts | Up to 18.2% / 15.3% better performance | §5: Flan-PaLM-8B List Functions; 8B/62B Simple Turing Concepts. Twenty highest-human-accuracy list tasks (four-shot), AS II Turing subset with ≤3 instructions. Retains paper’s percent wording; headline unit ambiguity not independently resolved | [PDF §5 / Figure 5, pp.972–973](https://aclanthology.org/2023.emnlp-main.61.pdf) |
 
 ## Limitations
 
-**Author-stated or extraction boundary:** Full task/model cell and limitations audit remains open.
+**Author-stated or extraction boundary:** Table 1 and §5 were checked, not all task cells. §4 reports reduced natural-label performance at 8B; the paper’s algorithmic maxima are task-subset and model-specific.
 
 **Independent assessment:** Training-scale and model-family differences limit transfer claims to small typed models. Headline maxima do not describe average improvements.
 
@@ -46,7 +48,11 @@ Author-reported results; no independent replication. Counts describing scope are
 
 ## Critical assessment and next verification step
 
-The evidence supports the specific settings above. Only abstract/page-level claims checked; detailed tables pending. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+The evidence supports the specific settings above. The retained claims were rechecked against the named primary sections; this is not an exhaustive paper audit. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+
+## Verification audit
+
+Rechecked 2026-12-01: **expanded**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#symbol-tuning) for corrections and remaining verification limits.
 
 ## Related notes
 
@@ -57,8 +63,8 @@ The evidence supports the specific settings above. Only abstract/page-level clai
 ## Source verification status
 
 - **Checked:** 2026-12-01.
-- **Status:** `primary-page-checked`.
-- **Material inspected:** Primary webpage and displayed bibliographic metadata.
+- **Status:** `primary-sections-checked`.
+- **Material inspected:** Publisher metadata; PDF Table1; §5/Figure5 pp.972–973.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

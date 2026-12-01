@@ -37,7 +37,7 @@ Author-reported results; no independent replication. Counts describing scope are
 
 ## Limitations
 
-**Author-stated or extraction boundary:** The abstract restricts demographic observations to a tested pricing scenario and emphasizes formulation/order dependence.
+**Author-stated or extraction boundary:** §9 says most paradigms use just one original and one edited scenario. Conditions were collected in separate runs, so service-state differences cannot be excluded. Pricing/sentencing values are probability-weighted indices over fixed grids, not continuously calibrated prices or sentences.
 
 **Independent assessment:** Repeated responses are not independent task diversity. Human-bias paradigms and fairness guarantees are different evidentiary targets.
 
@@ -47,7 +47,11 @@ Author-reported results; no independent replication. Counts describing scope are
 
 ## Critical assessment and next verification step
 
-The evidence supports the specific settings above. Only abstract/page-level claims checked; detailed tables pending. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+The evidence supports the specific settings above. The retained claims were rechecked against the named primary sections; this is not an exhaustive paper audit. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
+
+## Verification audit
+
+Rechecked 2026-12-01: **clarified**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#decision-model-bias) for corrections and remaining verification limits.
 
 ## Related notes
 
@@ -58,8 +62,8 @@ The evidence supports the specific settings above. Only abstract/page-level clai
 ## Source verification status
 
 - **Checked:** 2026-12-01.
-- **Status:** `primary-abstract-checked`.
-- **Material inspected:** Primary abstract and metadata.
+- **Status:** `primary-sections-checked`.
+- **Material inspected:** Abstract; §9.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

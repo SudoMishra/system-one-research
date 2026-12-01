@@ -32,7 +32,7 @@ Author-reported results; no independent replication. Counts describing scope are
 
 | Metric / observation | Exact reported value | Evaluation context | Primary-source locator |
 |---|---|---|---|
-| Production agreement | 91% | Held-out real legal documents; agreement with production LLM classifier, not gold-label accuracy | [Abstract](https://arxiv.org/html/2610.25553v1) |
+| Production agreement | 91.2%; TF-IDF/logistic baseline 90.2%; difference +1.0 pp, 95% CI [+0.2, +1.9] | 9,092 held-out legal documents; production LLM reference, not adjudicated gold labels. Abstract rounds to 91% | [§10.6](https://arxiv.org/html/2610.25553v1) |
 | Structural validation | Invariances hold to rounding | Small trained validation instance; no numeric tolerance extracted | [Abstract](https://arxiv.org/html/2610.25553v1) |
 
 ## Limitations
@@ -49,6 +49,10 @@ Author-reported results; no independent replication. Counts describing scope are
 
 The evidence supports the specific settings above. Selected listed sections/tables checked; not exhaustive. Before using this note in a publication, check the full experimental protocol, model revisions, splits, uncertainty estimates and nearest prior work. Open questions here are prompts for a novelty audit, not proof that nobody has studied them.
 
+## Verification audit
+
+Rechecked 2026-12-01: **expanded**. See the [per-note audit report](../../sources/note-audit-2026-12-01.md#narrow-decision-models) for corrections and remaining verification limits.
+
 ## Related notes
 
 - [Jeva: System One Models from First Principles](../jeva/notes.md)
@@ -59,7 +63,7 @@ The evidence supports the specific settings above. Selected listed sections/tabl
 
 - **Checked:** 2026-12-01.
 - **Status:** `primary-sections-checked`.
-- **Material inspected:** Abstract; encoder description; §12.
+- **Material inspected:** Abstract; §4.1; §10.6; §12.
 - **Independent reproduction:** not attempted.
 - **Completeness:** selected evidence extraction; full paper/code/data audit remains open.
 - **Record:** [verification ledger](../../sources/verification-status.md), [machine-readable registry](../../sources/registry.json).

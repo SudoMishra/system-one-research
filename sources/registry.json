@@ -13,12 +13,17 @@
     "venue": "arXiv preprint; conference acceptance not verified",
     "year": 2026,
     "checked": "2026-12-01",
-    "status": "primary-abstract-checked",
+    "status": "primary-sections-checked",
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2610.33775v2",
     "bibkey": "hitchhikers_guide",
-    "sections_checked": "Primary abstract and metadata",
-    "metric_audit": "Abstract/page-level claims checked; detailed tables pending"
+    "sections_checked": "Abstract; HTML contents/taxonomy; Disclaimer",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "confirmed",
+      "record": "sources/note-audit-2026-12-01.json"
+    }
   },
   {
     "id": "2610.17205",
@@ -38,8 +43,16 @@
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2610.17205v2",
     "bibkey": "releasing_the_inner_jev",
-    "sections_checked": "Abstract; §3 scoring; §4 readout/calibration; Table 2",
-    "metric_audit": "Selected sections/tables checked; complete protocol/code/data audit pending"
+    "sections_checked": "Abstract; §§3–4; Table 2; §6",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "clarified",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2610.17205v2"
+    ]
   },
   {
     "id": "2611.15592",
@@ -59,8 +72,16 @@
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2611.15592v4",
     "bibkey": "small_heads_strong_decisions",
-    "sections_checked": "Tables 3–4; §4.4; §5.3",
-    "metric_audit": "Selected sections/tables checked; complete protocol/code/data audit pending"
+    "sections_checked": "Abstract; Tables 3–5 and captions",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "confirmed",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2611.15592v4"
+    ]
   },
   {
     "id": "2610.18773",
@@ -80,8 +101,16 @@
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2610.18773v2",
     "bibkey": "jeva",
-    "sections_checked": "§1; Table 2",
-    "metric_audit": "Selected sections/tables checked; complete protocol/code/data audit pending"
+    "sections_checked": "§1; Table 2; §§4.3–4.4",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "clarified",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2610.18773v2"
+    ]
   },
   {
     "id": "2609.37832",
@@ -101,8 +130,16 @@
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2609.37832v1",
     "bibkey": "cacheable_rule_following",
-    "sections_checked": "Primary abstract and metadata",
-    "metric_audit": "Abstract/page-level claims checked; detailed tables pending"
+    "sections_checked": "HTML abstract and introduction",
+    "metric_audit": "Abstract/page-level claims checked; detailed tables pending",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "clarified",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2609.37832v1"
+    ]
   },
   {
     "id": "2610.25553",
@@ -122,8 +159,16 @@
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2610.25553v1",
     "bibkey": "narrow_decision_models",
-    "sections_checked": "Abstract; encoder description; §12",
-    "metric_audit": "Selected sections/tables checked; complete protocol/code/data audit pending"
+    "sections_checked": "Abstract; §4.1; §10.6; §12",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "expanded",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2610.25553v1"
+    ]
   },
   {
     "id": "2610.11392",
@@ -139,12 +184,21 @@
     "venue": "arXiv preprint; conference acceptance not verified",
     "year": 2026,
     "checked": "2026-12-01",
-    "status": "primary-sections-checked",
+    "status": "primary-source-conflict",
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2610.11392v2",
     "bibkey": "typedbench",
-    "sections_checked": "§3.4–3.6; §4.1–4.2",
-    "metric_audit": "Selected sections/tables checked; complete protocol/code/data audit pending"
+    "sections_checked": "HTML and abstract-page abstracts; §3.4; Table 3",
+    "metric_audit": "Primary representations conflict; selected full-text claims checked, reconciliation pending",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "confirmed-conflict",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2610.11392v2"
+    ],
+    "conflict": "Versioned abstract page calls decoder least accurate on policy questions; HTML abstract/body identify encoder. Table values retained with warning."
   },
   {
     "id": "2610.02586",
@@ -160,12 +214,20 @@
     "venue": "arXiv preprint; conference acceptance not verified",
     "year": 2026,
     "checked": "2026-12-01",
-    "status": "primary-abstract-checked",
+    "status": "primary-sections-checked",
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2610.02586v1",
     "bibkey": "labels_override_definitions",
-    "sections_checked": "Primary abstract and metadata",
-    "metric_audit": "Abstract/page-level claims checked; detailed tables pending"
+    "sections_checked": "Abstract; Figure 1; §7",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "clarified",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2610.02586v1"
+    ]
   },
   {
     "id": "2611.12521",
@@ -181,12 +243,20 @@
     "venue": "arXiv preprint; conference acceptance not verified",
     "year": 2026,
     "checked": "2026-12-01",
-    "status": "primary-abstract-checked",
+    "status": "primary-sections-checked",
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2611.12521v1",
     "bibkey": "confidence_perturbation_audit",
-    "sections_checked": "Primary abstract and metadata",
-    "metric_audit": "Abstract/page-level claims checked; detailed tables pending"
+    "sections_checked": "Abstract; §5.1; §6.1",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "clarified",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2611.12521v1"
+    ]
   },
   {
     "id": "2610.21244",
@@ -206,8 +276,16 @@
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2610.21244v1",
     "bibkey": "system1_arena",
-    "sections_checked": "Abstract; Table 2 agentic metrics and denominators",
-    "metric_audit": "Selected sections/tables checked; complete protocol/code/data audit pending"
+    "sections_checked": "Abstract; §§3.3–4; Table 2",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "clarified",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2610.21244v1"
+    ]
   },
   {
     "id": "2611.00911",
@@ -227,8 +305,16 @@
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2611.00911v2",
     "bibkey": "s1cogbench",
-    "sections_checked": "Abstract; §4.3–4.5; Limitations; Appendix C timing protocol",
-    "metric_audit": "Selected sections/tables checked; complete protocol/code/data audit pending"
+    "sections_checked": "Table 1; §§4.3,4.5; Appendix C",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "clarified",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2611.00911v2"
+    ]
   },
   {
     "id": "2609.33971",
@@ -244,12 +330,20 @@
     "venue": "arXiv preprint; conference acceptance not verified",
     "year": 2026,
     "checked": "2026-12-01",
-    "status": "primary-abstract-checked",
+    "status": "primary-sections-checked",
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2609.33971v1",
     "bibkey": "probabilistic_coherence",
-    "sections_checked": "Primary abstract and metadata",
-    "metric_audit": "Abstract/page-level claims checked; detailed tables pending"
+    "sections_checked": "Abstract; §5.2; Table 5",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "confirmed",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2609.33971v1"
+    ]
   },
   {
     "id": "2610.25963",
@@ -269,13 +363,18 @@
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2610.25963v2",
     "bibkey": "abacus",
-    "sections_checked": "Versioned abstract; HTML abstract, §4–5 and Appendix J; PDF text pp. 1, 4–5. Abstract versus full-text conflict remains open",
-    "metric_audit": "Representation conflict unresolved; selected HTML/PDF evidence only",
+    "sections_checked": "HTML abstract; §5.1; Appendix A.2/J; versioned abstract page",
+    "metric_audit": "Primary representations conflict; selected full-text claims checked, reconciliation pending",
     "additional_sources": [
       "https://arxiv.org/html/2610.25963v2",
       "https://arxiv.org/pdf/2610.25963v2"
     ],
-    "conflict": "Versioned abstract describes BBH; versioned HTML and PDF describe narrative tasks. See sources/conflicts.md."
+    "conflict": "Versioned abstract describes BBH; versioned HTML and PDF describe narrative tasks. See sources/conflicts.md.",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "confirmed-conflict",
+      "record": "sources/note-audit-2026-12-01.json"
+    }
   },
   {
     "id": "2610.18579",
@@ -295,8 +394,16 @@
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2610.18579v1",
     "bibkey": "reading_right_acting_wrong",
-    "sections_checked": "Abstract; Table 2; §5.1",
-    "metric_audit": "Selected sections/tables checked; complete protocol/code/data audit pending"
+    "sections_checked": "Abstract and arXiv comments; Table 2; §10",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "clarified",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2610.18579v1"
+    ]
   },
   {
     "id": "2610.07730",
@@ -316,8 +423,16 @@
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2610.07730v2",
     "bibkey": "sansi",
-    "sections_checked": "Abstract; verifier case study; Tables 43–45; Appendix I.4",
-    "metric_audit": "Selected sections/tables checked; complete protocol/code/data audit pending"
+    "sections_checked": "§§1,5.1,8; Tables 43–45; Appendix I.4",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "clarified",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2610.07730v2"
+    ]
   },
   {
     "id": "2611.16321",
@@ -337,8 +452,16 @@
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2611.16321v1",
     "bibkey": "nestone",
-    "sections_checked": "§4; Tables 3–4; §5.2",
-    "metric_audit": "Selected sections/tables checked; complete protocol/code/data audit pending"
+    "sections_checked": "§5; Tables 3–4 and captions",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "corrected",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2611.16321v1"
+    ]
   },
   {
     "id": "2611.02455",
@@ -358,8 +481,16 @@
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2611.02455v1",
     "bibkey": "rlid",
-    "sections_checked": "§6.2; Table 6; Appendix N Table 25",
-    "metric_audit": "Selected sections/tables checked; complete protocol/code/data audit pending"
+    "sections_checked": "§6.2; Tables 6,24–25",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "clarified",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2611.02455v1"
+    ]
   },
   {
     "id": "2611.15777",
@@ -379,8 +510,16 @@
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2611.15777v1",
     "bibkey": "so_arena",
-    "sections_checked": "Abstract; Table 2; §4.1.2 reliability",
-    "metric_audit": "Selected sections/tables checked; complete protocol/code/data audit pending"
+    "sections_checked": "Abstract; Table 2; §4.1.2",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "confirmed",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2611.15777v1"
+    ]
   },
   {
     "id": "2610.19811",
@@ -400,8 +539,16 @@
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2610.19811v1",
     "bibkey": "calibration_risk_budgeting",
-    "sections_checked": "Abstract; §6.2; Table 3",
-    "metric_audit": "Selected sections/tables checked; complete protocol/code/data audit pending"
+    "sections_checked": "§4.1; §6.2/Table 3; Appendix B.4–B.5",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "clarified",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2610.19811v1"
+    ]
   },
   {
     "id": "2610.17309",
@@ -413,19 +560,25 @@
     "version": 2,
     "essential": null,
     "theme": "adaptive-compute",
-    "kind": "preprint",
-    "venue": "arXiv preprint; conference acceptance not verified",
+    "kind": "technical-report",
+    "venue": "arXiv technical report (record comments); peer review not verified",
     "year": 2026,
     "checked": "2026-12-01",
-    "status": "primary-abstract-checked",
+    "status": "primary-sections-checked",
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2610.17309v2",
     "bibkey": "startlux_decision",
-    "sections_checked": "Primary abstract and metadata",
-    "metric_audit": "Abstract/page-level claims checked; detailed tables pending",
+    "sections_checked": "Abstract and arXiv Comments; §4.3; §5.2; project website",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
     "additional_sources": [
-      "https://decision.startlux.com/"
-    ]
+      "https://decision.startlux.com/",
+      "https://arxiv.org/html/2610.17309v2"
+    ],
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "clarified",
+      "record": "sources/note-audit-2026-12-01.json"
+    }
   },
   {
     "id": "2610.20951",
@@ -441,12 +594,20 @@
     "venue": "arXiv preprint; conference acceptance not verified",
     "year": 2026,
     "checked": "2026-12-01",
-    "status": "primary-abstract-checked",
+    "status": "primary-sections-checked",
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2610.20951v1",
     "bibkey": "lev",
-    "sections_checked": "Primary abstract and metadata",
-    "metric_audit": "Abstract/page-level claims checked; detailed tables pending"
+    "sections_checked": "Abstract; §7.2; §7.4; Appendices D/F",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "clarified",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2610.20951v1"
+    ]
   },
   {
     "id": "2610.25768",
@@ -462,12 +623,20 @@
     "venue": "arXiv preprint; conference acceptance not verified",
     "year": 2026,
     "checked": "2026-12-01",
-    "status": "primary-abstract-checked",
+    "status": "primary-sections-checked",
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2610.25768v2",
     "bibkey": "truncated_reasoning",
-    "sections_checked": "Primary abstract and metadata",
-    "metric_audit": "Abstract/page-level claims checked; detailed tables pending"
+    "sections_checked": "Abstract; §4.2/Table 5; §5",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "clarified",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2610.25768v2"
+    ]
   },
   {
     "id": "2611.17167",
@@ -483,12 +652,20 @@
     "venue": "arXiv preprint; conference acceptance not verified",
     "year": 2026,
     "checked": "2026-12-01",
-    "status": "primary-abstract-checked",
+    "status": "primary-sections-checked",
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2611.17167v1",
     "bibkey": "actor_judge_teacher",
-    "sections_checked": "Primary abstract and metadata",
-    "metric_audit": "Abstract/page-level claims checked; detailed tables pending"
+    "sections_checked": "Abstract; §3.3/Table 3; Appendix A",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "clarified",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2611.17167v1"
+    ]
   },
   {
     "id": "2611.21053",
@@ -504,12 +681,20 @@
     "venue": "arXiv preprint; conference acceptance not verified",
     "year": 2026,
     "checked": "2026-12-01",
-    "status": "primary-abstract-checked",
+    "status": "primary-sections-checked",
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2611.21053v1",
     "bibkey": "system_1_agents",
-    "sections_checked": "Primary abstract and metadata",
-    "metric_audit": "Abstract/page-level claims checked; detailed tables pending"
+    "sections_checked": "Abstract; Results; Table 1; Extended Data Tables3,7",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "clarified",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2611.21053v1"
+    ]
   },
   {
     "id": "2611.32368",
@@ -525,12 +710,20 @@
     "venue": "arXiv preprint; conference acceptance not verified",
     "year": 2026,
     "checked": "2026-12-01",
-    "status": "primary-abstract-checked",
+    "status": "primary-sections-checked",
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2611.32368v1",
     "bibkey": "decision_models_capability_evaluation",
-    "sections_checked": "Primary abstract and metadata",
-    "metric_audit": "Abstract/page-level claims checked; detailed tables pending"
+    "sections_checked": "§4.1/Table 2; §6.1/Table 3; §6.4/Table 8; §7",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "corrected",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2611.32368v1"
+    ]
   },
   {
     "id": "2610.24929",
@@ -546,12 +739,20 @@
     "venue": "arXiv preprint; conference acceptance not verified",
     "year": 2026,
     "checked": "2026-12-01",
-    "status": "primary-abstract-checked",
+    "status": "primary-sections-checked",
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2610.24929v1",
     "bibkey": "what_cant_jev_decide",
-    "sections_checked": "Primary abstract and metadata",
-    "metric_audit": "Abstract/page-level claims checked; detailed tables pending"
+    "sections_checked": "Abstract; §4.1–4.3/Table 3",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "clarified",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2610.24929v1"
+    ]
   },
   {
     "id": "2610.19619",
@@ -567,12 +768,20 @@
     "venue": "arXiv preprint; conference acceptance not verified",
     "year": 2026,
     "checked": "2026-12-01",
-    "status": "primary-abstract-checked",
+    "status": "primary-sections-checked",
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2610.19619v1",
     "bibkey": "decision_model_bias",
-    "sections_checked": "Primary abstract and metadata",
-    "metric_audit": "Abstract/page-level claims checked; detailed tables pending"
+    "sections_checked": "Abstract; §9",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "clarified",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2610.19619v1"
+    ]
   },
   {
     "id": "2610.01601",
@@ -592,8 +801,16 @@
     "replication": "not attempted",
     "reviewed_url": "https://arxiv.org/abs/2610.01601v1",
     "bibkey": "permutation_robust_decision_modeling",
-    "sections_checked": "Abstract; §V-A; Table I",
-    "metric_audit": "Selected sections/tables checked; complete protocol/code/data audit pending"
+    "sections_checked": "§V-A/Table I; arXiv record comments",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "confirmed",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2610.01601v1"
+    ]
   },
   {
     "essential": 2,
@@ -612,8 +829,13 @@
     "status": "primary-page-checked",
     "version": "website dated 29 October 2026",
     "bibkey": "system_one_survey",
-    "sections_checked": "Primary webpage and displayed bibliographic metadata",
-    "metric_audit": "Abstract/page-level claims checked; detailed tables pending"
+    "sections_checked": "Landing-page metadata; Abstract; At a glance; citation/cutoff",
+    "metric_audit": "Abstract/page-level claims checked; detailed tables pending",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "confirmed",
+      "record": "sources/note-audit-2026-12-01.json"
+    }
   },
   {
     "essential": null,
@@ -632,8 +854,13 @@
     "status": "primary-page-checked",
     "version": "accepted version advertised on author page",
     "bibkey": "jev_survey",
-    "sections_checked": "Primary webpage and displayed bibliographic metadata",
-    "metric_audit": "Abstract/page-level claims checked; detailed tables pending"
+    "sections_checked": "Landing-page metadata, abstract and citation",
+    "metric_audit": "Abstract/page-level claims checked; detailed tables pending",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "confirmed",
+      "record": "sources/note-audit-2026-12-01.json"
+    }
   },
   {
     "essential": null,
@@ -643,7 +870,7 @@
     "slug": "interpretability-blog",
     "title": "Understanding System One Models Using Interpretability Tools",
     "authors": "Basil Labib",
-    "date": "October 2026 (citation on post; exact day not established)",
+    "date": "4 October 2026 (displayed post date)",
     "year": 2026,
     "kind": "blog",
     "theme": "interpretability",
@@ -652,8 +879,13 @@
     "status": "primary-sections-checked",
     "version": "live post accessed 2026-12-01",
     "bibkey": "interpretability_blog",
-    "sections_checked": "Setup; decision-formation and guardrail sections; Limitations and Future Work",
-    "metric_audit": "Selected sections/tables checked; complete protocol/code/data audit pending"
+    "sections_checked": "Page date; decision formation; guardrails; limitations",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "corrected",
+      "record": "sources/note-audit-2026-12-01.json"
+    }
   },
   {
     "essential": null,
@@ -669,12 +901,20 @@
     "theme": "foundations",
     "url": "https://aclanthology.org/2023.findings-acl.527/",
     "venue": "Findings of ACL 2023, pages 8298–8319",
-    "status": "primary-page-checked",
+    "status": "primary-sections-checked",
     "version": "ACL Anthology proceedings record",
     "doi": "10.18653/v1/2023.findings-acl.527",
     "bibkey": "icl_task_recognition_learning",
-    "sections_checked": "Primary webpage and displayed bibliographic metadata",
-    "metric_audit": "Abstract/page-level claims checked; detailed tables pending"
+    "sections_checked": "Publisher metadata/abstract; PDF §§2–4; Limitations pp.8302–8303",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "expanded",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://aclanthology.org/2023.findings-acl.527.pdf"
+    ]
   },
   {
     "essential": null,
@@ -690,12 +930,20 @@
     "theme": "foundations",
     "url": "https://aclanthology.org/2023.emnlp-main.61/",
     "venue": "EMNLP 2023, pages 968–979",
-    "status": "primary-page-checked",
+    "status": "primary-sections-checked",
     "version": "ACL Anthology proceedings record",
     "doi": "10.18653/v1/2023.emnlp-main.61",
     "bibkey": "symbol_tuning",
-    "sections_checked": "Primary webpage and displayed bibliographic metadata",
-    "metric_audit": "Abstract/page-level claims checked; detailed tables pending"
+    "sections_checked": "Publisher metadata; PDF Table1; §5/Figure5 pp.972–973",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "expanded",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://aclanthology.org/2023.emnlp-main.61.pdf"
+    ]
   },
   {
     "essential": null,
@@ -712,11 +960,19 @@
     "id": "2110.01052",
     "url": "https://arxiv.org/abs/2110.01052",
     "venue": "arXiv v5 used; later journal version not audited",
-    "status": "primary-abstract-checked",
+    "status": "primary-sections-checked",
     "version": 5,
     "bibkey": "learn_then_test",
-    "sections_checked": "Primary abstract and metadata",
-    "metric_audit": "Abstract/page-level claims checked; detailed tables pending"
+    "sections_checked": "arXiv metadata; §1.1; §2.1/Theorem1",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "expanded",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://arxiv.org/html/2110.01052v5"
+    ]
   },
   {
     "essential": null,
@@ -732,10 +988,18 @@
     "theme": "foundations",
     "url": "https://proceedings.mlr.press/v70/guo17a.html",
     "venue": "ICML 2017, PMLR 70, pages 1321–1330",
-    "status": "primary-page-checked",
+    "status": "primary-sections-checked",
     "version": "PMLR proceedings record",
     "bibkey": "modern_neural_calibration",
-    "sections_checked": "Primary webpage and displayed bibliographic metadata",
-    "metric_audit": "Abstract/page-level claims checked; detailed tables pending"
+    "sections_checked": "Publisher metadata; PDF §4.2; Table1 (printed p.1326)",
+    "metric_audit": "Retained claims rechecked against named primary sections; full code/data/proof audit and replication not performed",
+    "note_audit": {
+      "date": "2026-12-01",
+      "outcome": "expanded",
+      "record": "sources/note-audit-2026-12-01.json"
+    },
+    "additional_sources": [
+      "https://proceedings.mlr.press/v70/guo17a/guo17a.pdf"
+    ]
   }
 ]
