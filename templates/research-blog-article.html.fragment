@@ -1,0 +1,155 @@
+<section id="overview" data-nav="Start here">
+  <div class="section-label">The research landscape</div>
+  <h2>What SystemOne models do</h2>
+  <p class="lead">SystemOne models score a caller's allowed answers directly. That makes them useful components for routing, classification, and agent control. Whether the scores follow a new rule, reflect uncertainty, or compose into a successful plan depends on the model and the surrounding system.</p>
+  <figure class="figure contract-figure" aria-labelledby="contract-caption">
+    <div class="figure-top"><span class="figure-title">The typed decision contract</span><span class="figure-tag">Conceptual diagram</span></div>
+    <ol class="pipeline">
+      <li><span class="node-kicker">Caller supplies</span><strong>State + question</strong><span>A message, a policy,<br>and the allowed actions</span><code>answer · escalate · clarify</code></li>
+      <li><span class="node-kicker">Model computes</span><strong>Decision scores</strong><span>A direct readout,<br>a trained head, or extra computation</span><span class="node-foot">The architecture can vary</span></li>
+      <li class="probability-node"><span class="node-kicker">Interface returns</span><strong>A distribution</strong><div class="mini-bar"><span>Answer</span><i style="--value:20%"></i><b>0.20</b></div><div class="mini-bar"><span>Escalate</span><i style="--value:70%"></i><b>0.70</b></div><div class="mini-bar"><span>Clarify</span><i style="--value:10%"></i><b>0.10</b></div></li>
+      <li><span class="node-kicker">Software decides</span><strong>Apply a policy</strong><span>Choose, use costs,<br>defer, or request more computation</span><span class="node-foot">Probability quality matters here</span></li>
+    </ol>
+    <figcaption id="contract-caption">The probabilities above are illustrative. A typed output makes decisions easy to consume; calibration and useful risk control still require evaluation. <a href="https://pozapas.github.io/system-one-models-survey/">Typed-contract survey</a></figcaption>
+  </figure>
+  <div class="takeaways" aria-label="Three findings to keep in view">
+    <div><span class="takeaway-label">Architecture</span><p><strong>Start with simple heads.</strong> Complexity needs a controlled baseline, not just a stronger backbone.</p><a href="#architecture">Compare the designs</a></div>
+    <div><span class="takeaway-label">Evaluation</span><p><strong>Separate local and sequential success.</strong> The same step score can accompany different agent outcomes.</p><a href="#evidence">See the measured results</a></div>
+    <div><span class="takeaway-label">Reliability</span><p><strong>Test the entire request path.</strong> Rendering, answer order, and bundling can change decisions.</p><a href="#failure-modes">Inspect the failure modes</a></div>
+  </div>
+</section>
+
+<section id="architecture" data-nav="Architecture">
+  <div class="section-label">Representations and interaction</div>
+  <h2>Where architectures put interaction</h2>
+  <p>Some models read the state and all options together. Others reuse representations of recurring options and add interaction later. The tradeoff is concrete: reuse can save computation, but the remaining interaction must still apply the current rule.</p>
+  <figure class="figure" aria-labelledby="architecture-caption">
+    <div class="figure-top"><span class="figure-title">Joint encoding and reusable option memory</span><span class="figure-tag">Conceptual diagram</span></div>
+    <p class="diagram-hint">Scroll sideways to compare both architectures.</p><div class="svg-scroll" tabindex="0" aria-label="Architecture comparison diagram; scroll horizontally on small screens">
+      <svg viewBox="0 0 960 310" role="img" aria-labelledby="architecture-title architecture-desc">
+        <title id="architecture-title">Two ways to connect state and options</title><desc id="architecture-desc">Joint encoding puts state, question and both options in one backbone. A factored design encodes the request separately and refines it against reusable option memory before scoring. These are schematic designs, not exact layer diagrams.</desc>
+        <defs><marker id="arch-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" class="arrow-fill"/></marker></defs>
+        <text x="24" y="30" class="svg-title">Joint encoding</text><text x="506" y="30" class="svg-title">Factored encoding with interaction</text>
+        <rect x="24" y="52" width="402" height="53" rx="7" class="svg-box"/><text x="225" y="84" text-anchor="middle">State + question + option A + option B</text>
+        <path d="M225 105 V132" class="svg-line" marker-end="url(#arch-arrow)"/><rect x="24" y="138" width="402" height="72" rx="7" class="svg-compute"/><text x="225" y="168" text-anchor="middle" class="svg-bold">Backbone interaction</text><text x="225" y="192" text-anchor="middle" class="svg-small">Representations depend on this request</text>
+        <path d="M225 210 V238" class="svg-line" marker-end="url(#arch-arrow)"/><rect x="115" y="245" width="220" height="45" rx="7" class="svg-box"/><text x="225" y="273" text-anchor="middle">Scores over options</text>
+        <line x1="465" y1="30" x2="465" y2="290" class="svg-divider"/>
+        <rect x="506" y="52" width="200" height="53" rx="7" class="svg-box"/><text x="606" y="84" text-anchor="middle">State + question</text>
+        <rect x="726" y="52" width="210" height="92" rx="7" class="svg-cache"/><text x="831" y="79" text-anchor="middle" class="svg-bold">Option memory</text><text x="831" y="105" text-anchor="middle">A encoding · B encoding</text><text x="831" y="129" text-anchor="middle" class="svg-small">Reusable across requests</text>
+        <path d="M606 105 V157" class="svg-line" marker-end="url(#arch-arrow)"/><path d="M831 144 V160" class="svg-line" marker-end="url(#arch-arrow)"/>
+        <rect x="506" y="167" width="430" height="56" rx="7" class="svg-compute"/><text x="721" y="201" text-anchor="middle" class="svg-bold">Request refinement against option memory</text>
+        <path d="M721 223 V238" class="svg-line" marker-end="url(#arch-arrow)"/><rect x="611" y="245" width="220" height="45" rx="7" class="svg-box"/><text x="721" y="273" text-anchor="middle">Scores + coverage</text>
+      </svg>
+    </div>
+    <figcaption id="architecture-caption">Jeva is an example of the second approach: fixed option memory, symmetric request refinement, and separate coverage estimation. Certo's tested conversion shows that factorization can lose rule sensitivity; transfer to unseen human rules remains unestablished. <a href="https://arxiv.org/html/2610.18773v2">Jeva</a> · <a href="https://arxiv.org/abs/2609.37832v1">Cacheable rule-following</a></figcaption>
+  </figure>
+  <div class="table-heading"><h3>The main design choices</h3><span>These categories overlap</span></div>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Architecture comparison table">
+    <table><thead><tr><th scope="col">Design</th><th scope="col">What it changes</th><th scope="col">Representative work</th><th scope="col">Open question</th></tr></thead><tbody>
+      <tr><th scope="row">Minimal readout</th><td>Read answer logits or train a small head.</td><td><a href="https://arxiv.org/html/2610.17205v2">Inner Jev</a>; <a href="https://arxiv.org/html/2611.15592v4">Small Heads</a></td><td>What does a new architecture add at matched training and cost?</td></tr>
+      <tr><th scope="row">Candidate isolation</th><td>Restrict attention paths and reset candidate positions.</td><td><a href="https://arxiv.org/html/2610.01601v1">Candidate-independent attention</a></td><td>Which useful option interactions disappear?</td></tr>
+      <tr><th scope="row">Reusable option memory</th><td>Encode options independently, then refine the request.</td><td><a href="https://arxiv.org/html/2610.18773v2">Jeva</a></td><td>Do latency gains survive realistic reuse and new rules?</td></tr>
+      <tr><th scope="row">Isolated questions</th><td>Share state while blocking cross-question interference.</td><td><a href="https://arxiv.org/html/2610.25553v1">Narrow Decision Models</a></td><td>When should related questions exchange information?</td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section id="evidence" data-nav="What experiments show">
+  <div class="section-label">Results worth distinguishing</div>
+  <h2>Agent success and hierarchical classification</h2>
+  <p>These comparisons answer different questions. The agent result separates recorded choices from live trajectories. The composition result asks what changes when a hierarchy reconstructs a fine-label prediction. Neither is a universal ranking of models.</p>
+  <div class="chart-pair">
+    <figure class="figure chart" aria-labelledby="agent-chart-caption">
+      <div class="figure-top"><span class="figure-title">Equal step accuracy, different episode success</span></div>
+      <div class="chart-legend"><span><i class="legend-step"></i>Recorded-step accuracy</span><span><i class="legend-episode"></i>Closed-loop success</span></div>
+      <div class="bar-group"><strong>Jev 1.13</strong><div class="bar-row"><div class="bar-track"><i class="bar step" style="width:67.8%"></i></div><span>67.8%</span></div><div class="bar-row"><div class="bar-track"><i class="bar episode" style="width:17.4%"></i></div><span>17.4%</span></div></div>
+      <div class="bar-group"><strong>Vega-27B</strong><div class="bar-row"><div class="bar-track"><i class="bar step" style="width:67.8%"></i></div><span>67.8%</span></div><div class="bar-row"><div class="bar-track"><i class="bar episode" style="width:26.5%"></i></div><span>26.5%</span></div></div>
+      <div class="chart-axis"><span>0%</span><span>50%</span><span>100%</span></div>
+      <figcaption id="agent-chart-caption">Step accuracy: mean over seven tasks and 3,481 recorded steps. Episode success: a separate closed-loop evaluation over 127 environments. <a href="https://arxiv.org/html/2610.21244v1">System1-Arena, Table 2</a></figcaption>
+    </figure>
+    <figure class="figure chart" aria-labelledby="composition-chart-caption">
+      <div class="figure-top"><span class="figure-title">The same decomposition helps one model and harms another</span></div>
+      <p class="chart-subtitle">CLINC150 accuracy change after hierarchical reconstruction</p>
+      <div class="diverging-row"><strong>Jev</strong><div class="diverging-track"><span class="zero-line"></span><i class="negative" style="width:38.1667%;left:11.8333%"></i></div><b class="negative-text">−22.9 pp</b></div>
+      <div class="diverging-row"><strong>Laya</strong><div class="diverging-track"><span class="zero-line"></span><i class="positive" style="width:35.5%;left:50%"></i></div><b class="positive-text">+21.3 pp</b></div>
+      <div class="diverging-axis"><span>−30 pp</span><span>0</span><span>+30 pp</span></div>
+      <figcaption id="composition-chart-caption">Paired 95% bootstrap intervals: Jev [−24.9, −20.9], Laya [18.0, 24.5] pp. On MASSIVE, Laya's accuracy improves while calibration worsens. <a href="https://arxiv.org/html/2609.33971v1">Coherence study, Tables 4–5</a></figcaption>
+    </figure>
+  </div>
+  <div class="table-heading"><h3>A small evidence ledger</h3><span>Author-reported results</span></div>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Research evidence table">
+    <table><thead><tr><th scope="col">Research question</th><th scope="col">Reported result</th><th scope="col">Conditions and limits</th></tr></thead><tbody>
+      <tr><th scope="row">Does a large head help?</th><td><a href="https://arxiv.org/html/2611.15592v4">Small Heads</a>: cosine 82.0%, joint schema 81.9% in-domain accuracy.</td><td>Qwen3-0.6B, matched training, source-macro average. One training seed; not a verdict on every head or task.</td></tr>
+      <tr><th scope="row">Can cached options save time?</th><td><a href="https://arxiv.org/html/2610.18773v2">Jeva</a>: median 2,102.0 to 75.1 ms.</td><td>50 MLDR queries, full option reuse, priming excluded. No decision changes; probabilities differ slightly.</td></tr>
+      <tr><th scope="row">Does correct reading imply a correct action?</th><td><a href="https://arxiv.org/html/2610.18579v1">Reading Right</a>: 73.1% of JEV errors follow correct measured probes.</td><td>19,663 paired frozen states. Probe answers are separate calls; this does not locate an internal mechanism.</td></tr>
+      <tr><th scope="row">Does risk control preserve useful coverage?</th><td><a href="https://arxiv.org/html/2610.19811v1">Risk budgeting</a>: 12/153 evaluable settings exceed the target; 129 do not deploy.</td><td>The 7.8% is a fraction of settings, not per-example error. Coverage and fallback cost belong beside risk.</td></tr>
+    </tbody></table>
+  </div>
+  <aside class="editorial-note"><strong>Read numbers with their units.</strong> OpenDecisions Capability is a composite score. Production agreement is not adjudicated accuracy. Pair accuracy requires both items correct. Executed layers and estimated replay cost are not measured service latency.</aside>
+</section>
+
+<section id="failure-modes" data-nav="Failure modes">
+  <div class="section-label">Reliability along the decision path</div>
+  <h2>Failures along the decision path</h2>
+  <figure class="figure" aria-labelledby="failure-caption">
+    <div class="figure-top"><span class="figure-title">Where a typed decision can go wrong</span><span class="figure-tag">Diagnostic map</span></div>
+    <ol class="failure-path"><li><strong>Request rendering</strong><span>Familiar labels override definitions</span></li><li><strong>Representation</strong><span>State updates or rule interactions are lost</span></li><li><strong>Probability output</strong><span>Confidence concentrates on a wrong answer</span></li><li><strong>Composition or action</strong><span>Errors propagate through a hierarchy or trajectory</span></li></ol>
+    <figcaption id="failure-caption">An analytical map of the reviewed failure modes, not a causal model of every checkpoint. A useful audit changes one part of the path at a time.</figcaption>
+  </figure>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Failure modes and diagnostic controls">
+    <table><thead><tr><th scope="col">Failure mode</th><th scope="col">What has been observed</th><th scope="col">A discriminating control</th></tr></thead><tbody>
+      <tr><th scope="row">Labels defeat definitions</th><td>Fixed-weight rendering edits can create or remove the tested effect. <a href="https://arxiv.org/html/2610.02586v1">Labels Override Definitions</a></td><td>Cross neutral labels, contradictory labels, and the text actually rendered to the model.</td></tr>
+      <tr><th scope="row">Bundled questions interfere</th><td>Bundling can flip an answer; the pattern varies by checkpoint. <a href="https://arxiv.org/html/2611.12521v1">Perturbation audit</a></td><td>Ask each question alone and together, with order and length counterbalanced.</td></tr>
+      <tr><th scope="row">Retrieval succeeds; updates fail</th><td>Record selection can remain strong while repeated state updates break down. <a href="https://arxiv.org/html/2610.24929v1">What Can't Jev Decide?</a></td><td>Separate retrieving a fact from composing the current state across edits.</td></tr>
+      <tr><th scope="row">Confidence fails as a policy</th><td>Normalized probabilities and concentration do not establish calibrated risk. <a href="https://arxiv.org/html/2610.11392v2">TypedBench</a></td><td>Measure proper scores, error ranking, realized loss, and coverage on held-out traffic.</td></tr>
+      <tr><th scope="row">Local decisions do not compose</th><td>Hierarchy changes can improve accuracy and worsen calibration. <a href="https://arxiv.org/html/2609.33971v1">Coherence study</a></td><td>Evaluate the final workflow and dependencies, not just each subquestion.</td></tr>
+    </tbody></table>
+  </div>
+  <p class="measure">This is also why a decision model can be a useful teacher without being a strong actor. A hindsight teacher sees consequences unavailable during action selection. Compiler-constrained tool calling, decision-plane RL, and retrospective judging solve different parts of the agent problem. <a href="https://arxiv.org/html/2611.17167v1">Actor, Judge, or Teacher?</a> · <a href="https://arxiv.org/html/2611.21053v1">System 1 agents</a> · <a href="https://arxiv.org/html/2611.02455v1">RLiD</a></p>
+</section>
+
+<section id="compute" data-nav="More computation">
+  <div class="section-label">Depth, deliberation, and cost</div>
+  <h2>How models use extra computation</h2>
+  <p class="measure">The output format and the computation budget are separate choices. Recurrence, early exit, generated reasoning, and external judgment programs all retain a finite answer space while spending computation differently.</p>
+  <figure class="figure" aria-labelledby="compute-caption">
+    <div class="figure-top"><span class="figure-title">Several routes to the same decision interface</span><span class="figure-tag">Design space</span></div>
+    <div class="compute-map"><div class="compute-input"><strong>State + question + options</strong><span>First read of the decision</span></div><div class="compute-branches"><div><strong>Return now</strong><span>Direct readout</span></div><div><strong>Execute more layers</strong><span>Adaptive depth or recurrent loops</span></div><div><strong>Use a reasoning trace</strong><span>Generate text or read a partial trace</span></div><div><strong>Compose judgments</strong><span>Run a procedure over local questions</span></div></div><div class="compute-output"><strong>Probabilities over allowed outcomes</strong><span>Evaluate the final decision and total cost</span></div></div>
+    <figcaption id="compute-caption">These are alternative or combinable execution strategies, not a claim that one trained gate can choose among all four reliably.</figcaption>
+  </figure>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Adaptive computation research comparison">
+    <table><thead><tr><th scope="col">Approach</th><th scope="col">Representative result or contribution</th><th scope="col">Interpretation limit</th></tr></thead><tbody>
+      <tr><th scope="row">Latent recurrence<br><span class="subtle">SanSi · LEV</span></th><td>LEV-2.6B: JevBench 63.2% at one loop, 76.2% at four. <a href="https://arxiv.org/html/2610.20951v1">LEV</a></td><td>Additional computation and looped pretraining matter. Compare against dense models at the same budget. <a href="https://arxiv.org/html/2610.07730v2">SanSi</a></td></tr>
+      <tr><th scope="row">Adaptive depth<br><span class="subtle">NestOne</span></th><td>One gate uses 21.6 rather than 24 mean layers, with a −1.56 pp seven-task macro change. <a href="https://arxiv.org/html/2611.16321v1">NestOne</a></td><td>The +0.08 pp weighted result covers only the four largest benchmarks. Task averages and traffic averages differ.</td></tr>
+      <tr><th scope="row">Conditional text reasoning<br><span class="subtle">StartLux AutoThink</span></th><td>Improves DecisionPivot pair accuracy versus size-matched Instant checkpoints. <a href="https://arxiv.org/html/2610.17309v2">StartLux</a></td><td>Separately trained checkpoints do not isolate reasoning on versus off in one model.</td></tr>
+      <tr><th scope="row">Partial-trace reading</th><td>Estimated 71.3% cost saving versus full runs; a tuned static cap already saves 63.3%. <a href="https://arxiv.org/html/2610.25768v2">Truncated Reasoning</a></td><td>Offline replay is not live latency. Charge the reader and compare with question-only inference.</td></tr>
+      <tr><th scope="row">Reusable programs<br><span class="subtle">ABACUS</span></th><td>A teacher constructs procedures; frozen judges resolve local semantic questions. <a href="https://arxiv.org/html/2610.25963v2">ABACUS</a></td><td>Primary representations conflict and selection caveats remain. Quantitative headlines are excluded here.</td></tr>
+    </tbody></table>
+  </div>
+  <aside class="editorial-note"><strong>The speed baseline changes the story.</strong> In S1CogBench's matched Llama/Qwen control, one-token generation takes only 1.0024–1.0202 times as long as a legal-choice forward pass. One token need not be a valid answer. Savings against long reasoning measure a different workload. <a href="https://arxiv.org/html/2611.00911v2">S1CogBench, Section 4.5</a></aside>
+</section>
+
+<section id="agenda" data-nav="Research agenda">
+  <div class="section-label">Experiments that would clarify the field</div>
+  <h2>Research experiments with clear controls</h2>
+  <p class="measure">These are proposed experiments drawn from the review, not claims of unoccupied research territory. The most useful first project separates unfamiliar-rule learning from label priors and prompt rendering.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Proposed research experiments">
+    <table><thead><tr><th scope="col">Question</th><th scope="col">Minimal comparison</th><th scope="col">Evidence needed</th></tr></thead><tbody>
+      <tr class="priority-row"><th scope="row">Does decision tuning preserve unfamiliar-rule learning?<span class="priority">Suggested starting point</span></th><td>Matched backbone before/after tuning. Cross familiar/novel rules with natural/arbitrary labels and fixed rendering.</td><td>A specialization effect that survives rendering and readout controls on held-out rule sources.</td></tr>
+      <tr><th scope="row">How much interaction can be cached?</th><td>Same encoder and data; vary interaction depth and actual cache hit rate.</td><td>A latency gain that survives novel rules, counterfactual edits, and realistic cache misses.</td></tr>
+      <tr><th scope="row">Why are correct facts not used in an action?</th><td>Known decisive facts; intervene on evidence, intermediate representations, and action cues.</td><td>A mechanism or repair that predicts behavior on new states and new rule families.</td></tr>
+      <tr><th scope="row">When is one more judgment worth the cost?</th><td>Direct, repeated-direct, fixed-program, and adaptive-program inference under one budget.</td><td>Better final loss and coverage on untouched tasks, with router selection frozen.</td></tr>
+    </tbody></table>
+  </div>
+  <p class="source-line">Foundations for the first experiment: <a href="https://aclanthology.org/2023.findings-acl.527/">task recognition versus task learning</a> and <a href="https://aclanthology.org/2023.emnlp-main.61/">symbol tuning</a>. The full report connects these proposals to the nearest reviewed work.</p>
+</section>
+
+<section id="library" data-nav="Paper library">
+  <div class="section-label">Follow the evidence</div>
+  <h2>Search the research collection</h2>
+  <p class="measure">The original collection has 35 notes, including surveys, historical foundations, and an exploratory blog. Inspection status records source access, not independent replication or a paper-quality rating.</p>
+  <div class="library-controls js-only"><div class="field"><label for="paper-search">Search the collection</label><input id="paper-search" type="search" placeholder="Title, author, or research theme" autocomplete="off"></div><div class="field"><label for="paper-theme">Research theme</label><select id="paper-theme"><option value="all">All themes</option>{{THEME_OPTIONS}}</select></div><span id="paper-count" role="status" aria-live="polite">35 notes</span></div>
+  <div class="table-scroll paper-scroll" tabindex="0" role="region" aria-label="Searchable research paper collection"><table class="paper-table"><thead><tr><th scope="col">Paper or resource</th><th scope="col">Theme</th><th scope="col">Type</th><th scope="col">Source inspection</th></tr></thead><tbody>{{PAPER_ROWS}}</tbody></table></div>
+  <p id="paper-empty" class="empty-state" hidden>No matching notes. Try another term or select all themes.</p>
+  <div class="source-status"><strong>Two unresolved source conflicts</strong><p>ABACUS returns different evaluations in its versioned abstract and full text. TypedBench's abstract page and HTML disagree on an architecture comparison. Their disputed headlines are excluded. <a href="#evidence-conflicting-representations">Read the conflict record</a></p></div>
+</section>

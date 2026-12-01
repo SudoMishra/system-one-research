@@ -1,6 +1,6 @@
 # SystemOne decision-model literature review
 
-A local research knowledge base for a later literature blog and for choosing fundamental research projects feasible for a small team in roughly 1–2 months. The final blog has **not** been written.
+A research knowledge base and blog-style review for understanding SystemOne models and choosing fundamental research projects feasible for a small team in roughly 1–2 months. Read [the public research blog](https://sudomishra.github.io/system-one-research/) or [the local HTML edition](blog/state-of-systemone-research-2026-12-01.html), dated 1 December 2026. The [Markdown report](blog/state-of-systemone-research-2026-12-01.md) and [source companion](blog/state-of-systemone-research-2026-12-01-sources.md) remain available.
 
 ## Scope
 
@@ -20,7 +20,7 @@ The initial collection contains **35 individual notes**, including the user's **
 - [Research landscape](synthesis/research-landscape.md), [architecture taxonomy](synthesis/architecture-taxonomy.md), [supported findings](synthesis/established-findings.md), [apparent contradictions](synthesis/contradictory-findings.md), [research gaps](synthesis/open-research-gaps.md), [comparison rules](synthesis/evaluation-checklist.md).
 - [Research proposal working area](research-proposals/README.md).
 - [Note template](templates/paper-note.md).
-- [Future blog area](blog/README.md) — reserved, not drafted.
+- [Research blog](blog/README.md) — HTML edition, Markdown report, and source companion.
 
 ## Evidence policy
 
@@ -39,10 +39,10 @@ This is a curated initial review, not an exhaustive systematic review or a compl
 5. Link the nearest notes; update the synthesis only with supported claims or explicitly labeled hypotheses.
 6. Run `python3 scripts/build_indexes.py` and `python3 scripts/check_repository.py`, inspect the diff, then commit.
 
-The scripts use only Python's standard library. Index and bibliography files are generated from the registry; the notes are maintained directly. Public-source links can change, so pin revisions and recheck before publication. Full copyrighted paper text and PDFs are not vendored.
+The index and validation scripts use only Python's standard library. The [HTML blog renderer](scripts/build_blog.py) additionally uses Python-Markdown; run it after editing either blog Markdown source. Index and bibliography files are generated from the registry; the notes are maintained directly. Public-source links can change, so pin revisions and recheck before publication. Full copyrighted paper text and PDFs are not vendored.
 
 ## Local Git decisions
 
 Repository location: `/home/sudomishra/Documents/ChatGPT/SystemOne/system-one-research`.
 
-The enclosing workspace had an empty, protected `.git` placeholder and was not a valid Git repository. A child directory was used to initialize a normal local repository without modifying that placeholder. No remote is configured and nothing is published to GitHub.
+The enclosing workspace had an empty, protected `.git` placeholder and was not a valid Git repository. A child directory was used to initialize a normal local repository without modifying that placeholder. The GitHub remote is [SudoMishra/system-one-research](https://github.com/SudoMishra/system-one-research). The [Pages workflow](.github/workflows/pages.yml) builds and deploys the blog on pushes to `main`; see the [publishing instructions](blog/README.md#publishing).

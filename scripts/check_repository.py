@@ -48,6 +48,8 @@ for e in entries:
         if not e.get(field):
             errors.append(f'{e["slug"]}: missing metadata {field}')
 for md in ROOT.rglob('*.md'):
+    if '_site' in md.relative_to(ROOT).parts:
+        continue  # Generated publication links are checked by build_pages.py.
     for target in re.findall(r'\]\(([^)]+)\)', md.read_text()):
         if '://' in target or target.startswith('#') or target.startswith('mailto:'):
             continue
@@ -59,5 +61,10 @@ for error in errors:
 if errors:
     raise SystemExit(1)
 assert len(list((ROOT / 'papers').glob('*/notes.md'))) == len(entries)
-assert {p.name for p in (ROOT / 'blog').iterdir()} == {'README.md'}, 'Unexpected blog draft'
-print(f'OK: {len(entries)} notes and audit records, exact 18-item coverage, metadata/status alignment, explicit conflict statuses, bibliography and local links. No blog draft.')
+for filename in ['README.md', 'index.html', 'state-of-systemone-research-2026-12-01.html',
+                 'state-of-systemone-research-2026-12-01.md',
+                 'state-of-systemone-research-2026-12-01-sources.md']:
+    assert (ROOT / 'blog' / filename).is_file(), f'Missing blog document: {filename}'
+for page in ROOT.rglob('*.html'):
+    assert not re.search(r'\{\{[A-Z_]+\}\}', page.read_text()), f'Unfilled HTML template: {page}'
+print(f'OK: {len(entries)} notes and audit records, exact 18-item coverage, metadata/status alignment, explicit conflict statuses, bibliography, blog documents and local links.')
