@@ -1,0 +1,14 @@
+# Candidate research gaps — novelty not yet certified
+
+These hypotheses preserve the handoff agenda while narrowing it against verified nearby literature. Feasibility assumes access to small open checkpoints and a fixed evaluation harness. No training or benchmark run is included in this repository.
+
+| Candidate question | Existing overlap | Discriminating contribution | Falsification / control |
+|---|---|---|---|
+| Does decision specialization change acquisition of unfamiliar rules? | [TR/TL](../papers/icl-task-recognition-learning/notes.md), [Symbol Tuning](../papers/symbol-tuning/notes.md), [label bias](../papers/labels-override-definitions/notes.md) | Matched before/after checkpoints with rendering and readout crossed | No specialization effect after serialization/readout controls weakens the claim |
+| Why are correctly probed facts not used in an action? | [Reading Right](../papers/reading-right-acting-wrong/notes.md), [interpretability blog](../papers/interpretability-blog/notes.md) | Causal localization with unseen-case repair | Probes or patches that fail held-out counterfactuals do not establish a mechanism |
+| Which extra judgments justify their cost? | [ABACUS](../papers/abacus/notes.md), [coherence](../papers/probabilistic-coherence/notes.md) | Adaptive execution with correlated-error accounting and an independently evaluated router | Must beat fixed programs and matched-budget direct models on untouched task groups |
+| How much interaction can be cached safely? | [Jeva](../papers/jeva/notes.md), [cacheable rules](../papers/cacheable-rule-following/notes.md), [NDM](../papers/narrow-decision-models/notes.md) | Rule-dependent interaction depth and semantic invalidation tests | Savings vanish after realistic hit rates or unseen-rule losses are charged |
+| When should questions interact? | [audit](../papers/confidence-perturbation-audit/notes.md), [NDM](../papers/narrow-decision-models/notes.md) | Dependency-aware attention compared with full isolation and unrestricted attention | No benefit under token-, training- and difficulty-matched controls |
+| Does intermediate text actually improve a frozen decision reader? | [truncated reasoning](../papers/truncated-reasoning/notes.md), [StartLux](../papers/startlux-decision/notes.md) | Fixed-reader causal trace interventions and live Pareto frontier | Gains explained by question-only strength or length-matched distractors |
+
+Start with a no-training pilot for task adaptation or evidence-use localization. For composition, DiCoNLI can provide an initial task only after labels, split, dependency structure and evaluation metric are specified. Every project needs a wider nearest-work search, especially older selective prediction, recurrent inference, late interaction, neuro-symbolic programs and causal interpretability.
