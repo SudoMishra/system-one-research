@@ -141,7 +141,13 @@ SanSi reaches 72.0% accuracy on 10,027 test decisions, a reported 13.5-point gai
 
 LEV provides a clean within-checkpoint depth comparison: its 2.6B model rises from 63.2% at one loop to 76.2% at four on JevBench. Its latency results also qualify the efficiency story: advantages depend on the comparison budget, and do not persist against the best dense alternative at equal FLOPs in the inspected analysis. [LEV, Sections 5–7](https://arxiv.org/html/2610.20951v1)
 
-NestOne studies adaptive depth within a nested checkpoint. At one tested gate setting, average execution falls from 24 to 21.6 layers. Seven-benchmark macro accuracy drops 1.56 points; a decision-weighted result improves 0.08 points on only the four largest benchmarks. That subset contains 96% of decisions. The opposing aggregates show why traffic-weighted averages need accompanying task-level results. Layer count is also a cost proxy, not measured end-to-end service latency. [NestOne, Table 4](https://arxiv.org/html/2611.16321v1)
+### NestOne: how much inherited depth does a decision need?
+
+Replacing an LLM's output head can leave its full backbone running. NestOne tests whether that depth remains necessary. In Intern-Decision-4B, removing layers 24–29 without retraining preserves reported accuracy: 90.1%, with a change of +0.0 percentage points and a 95% interval [−0.9, +0.9]. The intervention retains layers 30–31; it does not remove the final six layers. [NestOne, Section 3.1 and Table 1](https://arxiv.org/html/2611.16321v1)
+
+NestOne then trains shared prefixes with a common final block and head, using self-distillation. A gate chooses whether to continue. This supports investigating removable inherited computation, but does not identify instruction tuning as its cause or establish the same redundancy in d3-mini or proprietary Jev.
+
+At one gate setting, execution falls from 24 to 21.6 mean layers. Seven-benchmark macro accuracy drops 1.56 points; the four-largest-benchmark subset, containing 96% of decisions, improves 0.08 points when weighted by decisions. The task-level losses qualify the aggregate efficiency claim. Executed depth alone does not establish end-to-end service savings. [NestOne, Table 4](https://arxiv.org/html/2611.16321v1)
 
 StartLux AutoThink reports gains of 11.5–18.4 percentage points over size-matched Instant checkpoints on DecisionPivot pair accuracy, which requires both members of a contrast pair to be correct. These are separately trained checkpoints, so the comparison does not isolate switching reasoning on in an otherwise identical model. [StartLux, Section 4.3](https://arxiv.org/html/2610.17309v2)
 
